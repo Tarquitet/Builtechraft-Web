@@ -8,7 +8,7 @@
       "icon": "⚙️",
       "translationKey": "prismlauncher",
       "image": "/images/access/launchers/prism.avif",
-      "editions": ["java", "bedrock"],
+      "editions": ["java"],
       "platforms": ["pc"],
       "accountTypes": ["premium", "elyby"],
       "downloadUrl": "https://prismlauncher.org/"
@@ -92,6 +92,66 @@
       "platforms": ["mobile"],
       "accountTypes": ["premium", "elyby"],
       "downloadUrl": "https://play.google.com/store/apps/details?id=git.artdeell.mjlaunch&hl=en-US"
+    },
+    {
+      "id": "xmlc",
+      "icon": "⚙️",
+      "translationKey": "xmlc",
+      "image": "/images/access/launchers/xmlc.avif",
+      "editions": ["java", "bedrock"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://xmcl.app/en/"
+    },
+    {
+      "id": "Freesm",
+      "icon": "⚙️",
+      "translationKey": "Freesm",
+      "image": "/images/access/launchers/freesm.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://freesmlauncher.org/"
+    },
+    {
+      "id": "Modrinth-offline",
+      "icon": "⚙️",
+      "translationKey": "Modrinth-offline",
+      "image": "/images/access/launchers/modrinth.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://migurinth.miguvt.com/"
+    },
+    {
+      "id": "Modrinth",
+      "icon": "⚙️",
+      "translationKey": "Modrinth",
+      "image": "/images/access/launchers/modrinth.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium"],
+      "downloadUrl": "https://modrinth.com/app"
+    },
+    {
+      "id": "horizon",
+      "icon": "⚙️",
+      "translationKey": "Horizon",
+      "image": "/images/access/launchers/horizon.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium"],
+      "downloadUrl": "https://playhorizon.dev/"
+    },
+    {
+      "id": "horizon-elyby",
+      "icon": "⚙️",
+      "translationKey": "Horizon Elyby",
+      "image": "/images/access/launchers/horizon.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://github.com/kkerneldev/Elyhorizon/releases"
     }
   ]
 }

@@ -92,6 +92,24 @@
         },
         "MJlauncher": {
           "name": "MJ Launcher (Android)"
+        },
+        "xmlc": {
+          "name": "XMCL (Develop Mode)"
+        },
+        "Freesm": {
+          "name": "Freesm Launcher"
+        },
+        "Modrinth-offline": {
+          "name": "Modrinth Elyby"
+        },
+        "Modrinth": {
+          "name": "Modrinth"
+        },
+        "horizon": {
+          "name": "Horizon"
+        },
+        "horizon-elyby": {
+          "name": "Horizon Elyby"
         }
       }
     },
