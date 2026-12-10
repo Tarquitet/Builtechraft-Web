@@ -1,0 +1,25 @@
+{
+  "step": 2,
+  "type": "grid",
+  "translationKey": "platforms",
+  "items": [
+    {
+      "id": "pc",
+      "icon": "💻",
+      "translationKey": "pc",
+      "image": "/images/access/platform/pc.avif"
+    },
+    {
+      "id": "mobile",
+      "icon": "📱",
+      "translationKey": "mobile",
+      "image": "/images/access/platform/mobile.avif"
+    },
+    {
+      "id": "console",
+      "icon": "🎮",
+      "translationKey": "console",
+      "image": "/images/access/platform/console.avif"
+    }
+  ]
+}

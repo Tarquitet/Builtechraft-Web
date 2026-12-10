@@ -1,42 +1,71 @@
 ---
-// src/components/home/CategoryCards.astro
 import cards from '../../data/aboutCards.json';
+import links from '../../data/links.json';
+import { getDictionary, getLocaleFromPath, localizePath } from '../../lib/i18n';
+
+const dict = getDictionary(getLocaleFromPath(Astro.url.pathname));
+const getLocalizedCard = (translations: any, key: string) => translations[key];
+
+const getLink = (key: string | undefined | null): string => {
+    if (!key) return '#';
+    const l = links as any;
+    if (key.includes('.')) {
+        const val = key.split('.').reduce((acc, part) => (acc == null ? acc : acc[part]), l);
+        return typeof val === 'string' ? val : '#';
+    }
+    const find = (obj: any): string | null => {
+        for (const [k, v] of Object.entries(obj)) {
+            if (k === key && typeof v === 'string') return v;
+            if (typeof v === 'object' && v !== null) {
+                const r = find(v);
+                if (r) return r;
+            }
+        }
+        return null;
+    };
+    return find(l) || '#';
+};
 ---
 
-<section class="py-24 bg-theme-section relative z-10 border-t border-theme">
-    <div class="container mx-auto px-6 max-w-7xl">
+<section class="py-16 bg-theme-section relative z-10">
+    <div class="container mx-auto px-6 max-w-5xl">
         
-        <div class="text-center mb-16">
-            <h2 class="category-title">
-                Explora <span class="text-btc-orange">Nuestra Página Web</span>
+        <div class="text-center py-16 container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-display font-bold text-theme-main uppercase tracking-tight">
+                {dict.home.categories.title}
             </h2>
-            <p class="category-subtitle">Aquí tienes los enlaces a las secciones principales de nuestra página web.</p>
+            <p class="text-theme-muted mt-3 text-base leading-relaxed max-w-2xl mx-auto">
+                {dict.home.categories.description}
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-            
-            {cards.map((card: any) => (
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+  
+            {cards.map((card: any) => {
+                const href = localizePath(getLink(card.keyLink), getLocaleFromPath(Astro.url.pathname));
+                const copy = getLocalizedCard(dict.home.categories.cards, card.translationKey) || card;
+                return (
                 <a 
-                    href={card.href} 
+                    href={href} 
                     target={card.isExternal ? "_blank" : "_self"}
                     rel={card.isExternal ? "noopener noreferrer" : undefined}
-                    class={`group flex flex-col items-center text-center bg-theme-card border border-theme rounded-3xl p-10 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${card.hoverBorder}`}
+                    class="group flex flex-col items-center justify-center gap-2 p-4 md:p-6 bg-theme-card border border-theme-1 transition-all duration-300 hover:border-btc-orange/50 hover:-translate-y-0.5 text-center"
+                    style="box-shadow: 4px 4px 0px rgba(0,0,0,0.3);"
                 >
-                    <div class={`w-20 h-20 rounded-2xl flex items-center justify-center shrink-0 border mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 shadow-inner ${card.iconBg}`}>
-                        <Fragment set:html={card.iconSvg} />
+                    <!-- Icono centrado arriba -->
+                    <div class={`w-10 h-10 md:w-14 md:h-14 flex items-center justify-center shrink-0 border transition-transform duration-300 group-hover:scale-110 ${card.iconBg}`}>
+                    <Fragment set:html={card.iconSvg} />
                     </div>
                     
-                    <h3 class={`text-xl font-display font-bold text-theme-main uppercase tracking-wide mb-3 transition-colors duration-300 ${card.titleHover}`}>
-                        {card.title}
+                    <!-- Título debajo, truncado -->
+                    <h3 class={`text-[10px] md:text-sm font-display font-bold uppercase tracking-wide leading-tight ${card.titleHover}`}>
+                    {copy.title}
                     </h3>
-                    
-                    <p class="text-theme-muted text-sm leading-relaxed flex-grow">
-                        {card.desc}
-                    </p>
                 </a>
-            ))}
+                );
+            })}
             
-        </div>
+            </div>
         
     </div>
 </section>

@@ -1,21 +1,27 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/navbar/Navbar.astro';
-import NavbarMobile from '../components/navbar/NavbarMobile.astro';
-import Footer from '../components/Footer.astro';
+import Footer from '../components/footer/Footer.astro';
+import links from '../data/links.json';
+import DiscordBanner from '../components/discord/DiscordBanner.astro';
+import BackToTop from '../components/BackToTop.astro';
+import { getDictionary, getLocaleFromPath, type Locale } from '../lib/i18n';
 
 interface Props {
     title: string;
     description?: string;
     image?: string;
     canonicalURL?: URL | string;
+    lang?: Locale;
 }
 
 const { 
     title, 
-    description = "Builtechraft SMP - Servidor de Minecraft Técnico y Creativo. Únete a nuestra comunidad, descubre proyectos y lleva tu ingeniería al siguiente nivel.",
-    image = "/images/logo-text.webp",
+    description = getDictionary(getLocaleFromPath(Astro.url.pathname)).common.seoDescription,
+    image = links.assets.logoText,
+    lang = getLocaleFromPath(Astro.url.pathname),
 } = Astro.props;
+const dictionary = getDictionary(lang);
 
 // Construimos la URL canónica automáticamente basada en la página actual
 const canonicalURL = Astro.props.canonicalURL || new URL(Astro.url.pathname, Astro.site);
@@ -24,14 +30,14 @@ const socialImageURL = new URL(image, Astro.url);
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
         
         <meta name="description" content={description} />
-        <meta name="keywords" content="Minecraft, Servidor Minecraft, Técnico, Creativo, Builtechraft, Fabric, SMP, Colombia, Español, Modrinth, Modpack" />
+        <meta name="keywords" content={dictionary.common.keywords} />
         <meta name="author" content="Tarquitet" />
         <link rel="canonical" href={canonicalURL} />
         
@@ -46,8 +52,8 @@ const socialImageURL = new URL(image, Astro.url);
         <meta property="twitter:description" content={description} />
         <meta property="twitter:image" content={socialImageURL} />
 
-        <link rel="icon" type="image/png" href="/images/favicon.png" />
-        <link rel="apple-touch-icon" href="/images/favicon.png" />
+        <link rel="icon" type="image/png" href={links.assets.favicon} />
+        <link rel="apple-touch-icon" href={links.assets.favicon} />
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -62,61 +68,24 @@ const socialImageURL = new URL(image, Astro.url);
             "applicationCategory": "GameServer",
             "url": Astro.site
         })} />
-    
-        <!-- Google Translate Scripts -->
-        <script type="text/javascript" is:inline>
-            function googleTranslateElementInit() {
-                new google.translate.TranslateElement({
-                    pageLanguage: 'es',
-                    includedLanguages: 'es,en', // Idiomas que quieres soportar
-                    layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                    autoDisplay: false
-                }, 'google_element');
+
+        <script is:inline>
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
             }
         </script>
-        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
     </head>
 
-    <body class="bg-btc-dark text-white font-sans antialiased selection:bg-btc-orange selection:text-white flex flex-col min-h-screen">
-        
+    <body class="bg-theme-app text-theme-main font-sans antialiased flex flex-col min-h-screen">
 
         <Navbar/>
-        <NavbarMobile />
 
         <main class="grow">
             <slot />
         </main>
-
+        <DiscordBanner />
         <Footer />
-        
-
-        <style is:global>
-    /* 1. Ocultar la barra superior de Google Translate */
-    iframe.goog-te-banner-frame,
-    .skiptranslate > iframe.goog-te-banner-frame {
-        display: none !important;
-    }
-
-    /* 2. MATAR LA FRANJA BLANCA: Forzar a que la web no se desplace hacia abajo */
-    html, body {
-        top: 0 !important;
-        margin-top: 0 !important;
-        padding-top: 0 !important;
-        position: relative !important;
-    }
-
-    /* 3. Ocultar el popup/tooltip molesto que aparece al hacer hover sobre texto traducido */
-    #goog-gt-tt, 
-    .goog-te-balloon-frame {
-        display: none !important;
-    }
-
-    /* 4. Quitar el fondo amarillo/blanco que Google le pone a veces al texto al pasar el ratón */
-    font {
-        background-color: transparent !important;
-        box-shadow: none !important;
-    }
-</style>
 
     <script>
   document.addEventListener('DOMContentLoaded', () => {
@@ -192,5 +161,6 @@ const socialImageURL = new URL(image, Astro.url);
                 });
             });
         </script>
+    <BackToTop />
     </body>
 </html>

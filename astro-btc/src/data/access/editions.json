@@ -1,0 +1,21 @@
+{
+  "step": 3,
+  "type": "grid",
+  "translationKey": "editions",
+  "items": [
+    {
+      "id": "java",
+      "icon": "☕",
+      "translationKey": "java",
+      "image": "/images/access/editions/java.avif",
+      "platforms": ["pc", "mobile"]
+    },
+    {
+      "id": "bedrock",
+      "icon": "🪨",
+      "translationKey": "bedrock",
+      "image": "/images/access/editions/bedrock.avif",
+      "platforms": ["pc", "mobile", "console"]
+    }
+  ]
+}

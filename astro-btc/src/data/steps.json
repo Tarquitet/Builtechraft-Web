@@ -1,0 +1,56 @@
+{
+  "java": [
+    {
+      "translationKey": "launcher",
+      "linkKey": "wikiLaunchers",
+      "image": ""
+    },
+    {
+      "translationKey": "account",
+      "linkKey": "cuentaNoPuemium",
+      "image": ""
+    },
+    {
+      "translationKey": "multiplayer",
+      "linkKey": "",
+      "image": ""
+    },
+    {
+      "translationKey": "address",
+      "linkKey": "",
+      "image": ""
+    },
+    {
+      "translationKey": "join",
+      "linkKey": "",
+      "image": ""
+    }
+  ],
+  "bedrock": [
+    {
+      "translationKey": "open",
+      "linkKey": "",
+      "image": ""
+    },
+    {
+      "translationKey": "servers",
+      "linkKey": "",
+      "image": ""
+    },
+    {
+      "translationKey": "add",
+      "linkKey": "",
+      "image": ""
+    },
+    {
+      "translationKey": "details",
+      "linkKey": "",
+      "image": ""
+    },
+    {
+      "translationKey": "join",
+      "linkKey": "",
+      "image": ""
+    }
+  ]
+}

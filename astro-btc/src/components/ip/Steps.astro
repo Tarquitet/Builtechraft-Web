@@ -1,151 +1,282 @@
 ---
 // src/components/ip/Steps.astro
+import links from '../../data/links.json';
+import stepsData from '../../data/steps.json';
+import { getDictionary, getLocaleFromPath, localizePath } from '../../lib/i18n';
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const connectionDictionary = getDictionary(locale).connection;
+const ui = connectionDictionary.ui;
+const stepTranslations = connectionDictionary.steps as unknown as Record<string, Record<string, any>>;
+
+// Helper mejorado: soporta rutas con puntos y búsqueda recursiva en categorías
+const getLink = (key: string | undefined | null): string => {
+    if (!key) return '';
+    const l = links as any;
+    
+    // 1) Si tiene puntos, es una ruta explícita: "launchers.prism.url"
+    if (key.includes('.')) {
+        const val = key.split('.').reduce((acc, part) => (acc == null ? acc : acc[part]), l);
+        return typeof val === 'string' ? val : '';
+    }
+    
+    // 2) Búsqueda recursiva por nombre de llave (para keys simples)
+    const find = (obj: any): string | null => {
+        for (const [k, v] of Object.entries(obj)) {
+            if (k === key && typeof v === 'string') return v;
+            if (typeof v === 'object' && v !== null) {
+                const r = find(v);
+                if (r) return r;
+            }
+        }
+        return null;
+    };
+    
+    return find(l) || '';
+};
 ---
 
-<section class="steps-section">
+<section class="steps-section" data-loading-label={ui.loading} data-copied-label={ui.copied} data-survival-label={ui.survival} data-creative-label={ui.creative}>
     <div class="container mx-auto px-6 max-w-4xl">
         <div class="text-center mb-12">
             <h2 class="steps-title">
-                Conexión <span class="text-btc-orange">Paso a Paso</span>
+                {ui.stepsTitle}
             </h2>
         </div>
 
+        {/* TABS DE PLATAFORMA */}
         <div class="flex justify-center gap-4 mb-8" id="platform-tabs">
             <button class="step-tab-btn steps-tab-active" data-target="java">
-                Java Edition
+                {ui.javaEdition}
             </button>
             <button id="bedrock-tab-btn" class="step-tab-btn hidden steps-tab-inactive" data-target="bedrock">
-                 Bedrock (Móvil / PC)
+                 {ui.bedrockEdition}
             </button>
+        </div>
+
+        <div class="card-retro mb-12">
+            <div id="steps-container-java" class="flex flex-col gap-6">
+                {stepsData.java.map((step: any, index: number) => {
+                    const linkUrl = step.linkKey ? localizePath(getLink(step.linkKey), getLocaleFromPath(Astro.url.pathname)) : '';
+                    const copy = stepTranslations.java[step.translationKey];
+                    return (
+                        <div class="step-list-item flex flex-col md:flex-row gap-4">
+                            <div class="step-number shrink-0">{index + 1}</div>
+                            <div class="flex flex-col w-full pt-1">
+                                <p class="text-theme-muted text-sm md:text-base font-medium leading-relaxed">
+                                    {copy.text}
+                                    {linkUrl && (
+                                        <a 
+                                            href={linkUrl} 
+                                            target="_self" 
+                                            rel="noopener noreferrer"
+                                            class="text-btc-orange hover:text-theme-main font-bold text-xs uppercase tracking-widest ml-1 transition-colors underline underline-offset-2"
+                                        >
+                                            {copy.linkLabel || ui.moreInfo}
+                                        </a>
+                                    )}
+                                </p>
+                                {step.image && (
+                                    <div class="mt-4 overflow-hidden border-theme-4 max-w-lg bg-theme-alternate shadow-xl">
+                                        <img src={step.image} alt={`${ui.javaEdition} ${ui.accessStep} ${index + 1}`} class="w-full h-auto object-cover" loading="lazy" />
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+
+            <div id="steps-container-bedrock" class="hidden flex-col gap-6">
+                {stepsData.bedrock.map((step: any, index: number) => {
+                    const linkUrl = step.linkKey ? localizePath(getLink(step.linkKey), getLocaleFromPath(Astro.url.pathname)) : '';
+                    const copy = stepTranslations.bedrock[step.translationKey];
+                    return (
+                        <div class="step-list-item flex flex-col md:flex-row gap-4">
+                            <div class="step-number shrink-0">{index + 1}</div>
+                            <div class="flex flex-col w-full pt-1">
+                                <p class="text-theme-muted text-sm md:text-base font-medium leading-relaxed">
+                                    {copy.text}
+                                    {linkUrl && (
+                                        <a 
+                                            href={linkUrl} 
+                                            target="_self" 
+                                            rel="noopener noreferrer"
+                                            class="text-blue-500 hover:text-theme-main font-bold text-xs uppercase tracking-widest ml-1 transition-colors underline underline-offset-2"
+                                        >
+                                            {copy.linkLabel || ui.moreInfo}
+                                        </a>
+                                    )}
+                                </p>
+                                {step.image && (
+                                    <div class="mt-4 overflow-hidden border-theme-1 max-w-lg bg-theme-alternate">
+                                        <img src={step.image} alt={`${ui.bedrockEdition} ${ui.accessStep} ${index + 1}`} class="w-full h-auto object-cover" loading="lazy" />
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+
+        {/* PREGUNTA Y TABS DE MUNDO */}
+        <div class="text-center mb-6">
+            <h3 class="text-lg md:text-xl font-display font-bold text-theme-main mb-4">
+                {ui.serverQuestion}
+            </h3>
+            <div class="world-tabs" id="world-tabs" role="tablist" aria-label={ui.selectWorld}>
+                <button id="tab-survival" type="button" role="tab" aria-selected="true"
+                        class="world-tab is-active" data-world="survival">
+                    Survival
+                </button>
+                <button id="tab-creative" type="button" role="tab" aria-selected="false"
+                        class="world-tab" data-world="creative">
+                    {ui.creative}
+                </button>
+            </div>
         </div>
 
         <div class="steps-ip-box">
-            
             <div id="java-display-container" class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex flex-col w-full text-center md:text-left">
-                    <span class="steps-ip-label">Dirección IP (Java)</span>
-                    <code id="step-java-ip" class="text-2xl md:text-3xl text-white font-mono font-bold select-all">Cargando...</code>
+                    <span class="steps-ip-label">{ui.javaAddress} - <span id="world-label-java">{ui.survival}</span></span>
+                    <code id="step-java-ip" class="text-2xl md:text-3xl text-theme-main font-mono font-bold select-all">{ui.loading}</code>
                 </div>
                 <button onclick="window.copyGeneric('step-java-ip', this)" class="btn-copy-ip">
-                    Copiar IP
+                    {ui.copyIp}
                 </button>
             </div>
 
-            <div id="bedrock-display-container" class="hidden flex-col gap-5" style="display: none;">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4 p-4 bg-black/40 rounded-xl border border-white/5">
+            <div id="bedrock-display-container" class="hidden flex-col gap-5">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 p-4 bg-theme-alternate border-theme-4 shadow-xl">
                     <div class="flex flex-col w-full text-center md:text-left">
-                        <span class="steps-ip-label">Dirección IP (Bedrock)</span>
-                        <code id="step-bedrock-ip" class="text-xl md:text-2xl text-white font-mono font-bold select-all">Cargando...</code>
+                        <span class="steps-ip-label">{ui.bedrockAddress} - <span id="world-label-bedrock">{ui.survival}</span></span>
+                        <code id="step-bedrock-ip" class="text-xl md:text-2xl text-theme-main font-mono font-bold select-all">{ui.loading}</code>
                     </div>
                     <button onclick="window.copyGeneric('step-bedrock-ip', this)" class="btn-copy-ip-bedrock">
-                        Copiar IP
+                        {ui.copyIp}
                     </button>
                 </div>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4 p-4 bg-black/40 rounded-xl border border-white/5">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 p-4 bg-theme-alternate border-theme-4 shadow-xl">
                     <div class="flex flex-col w-full text-center md:text-left">
-                        <span class="steps-ip-label">Puerto (Bedrock)</span>
-                        <code id="step-bedrock-port" class="text-xl md:text-2xl text-blue-400 font-mono font-bold select-all">19132</code>
+                        <span class="steps-ip-label">{ui.bedrockPort}</span>
+                        <code id="step-bedrock-port" class="text-xl md:text-2xl text-blue-500 font-mono font-bold select-all">19132</code>
                     </div>
                     <button onclick="window.copyGeneric('step-bedrock-port', this)" class="btn-copy-ip-bedrock">
-                        Copiar Puerto
+                        {ui.copyPort}
                     </button>
                 </div>
             </div>
-        </div>
-
-        <div class="steps-list-container">
-            <div id="steps-content" class="flex flex-col gap-4">
-                </div>
         </div>
 
     </div>
 </section>
 
 <script is:inline>
-    let serverConfig = { javaIp: 'Cargando...', bedrockIp: 'Cargando...', port: '19132' };
-    let currentPlatform = 'java';
+    const stepSection = document.querySelector<HTMLElement>('.steps-section');
+    const loadingLabel = stepSection?.dataset.loadingLabel || '';
+    const copiedLabel = stepSection?.dataset.copiedLabel || '';
+    const survivalLabel = stepSection?.dataset.survivalLabel || '';
+    const creativeLabel = stepSection?.dataset.creativeLabel || '';
 
-    const stepsData = {
-        'java': [
-            `Abre tu launcher de Minecraft. <a href="https://tarquitet.gitbook.io/builtechaft-wiki/soporte/1.-sobre-launchers" target="_blank" class="text-btc-orange hover:text-white font-bold text-xs uppercase tracking-widest ml-1 transition-colors underline underline-offset-2">Ver Launchers recomendados</a>`,
-            'Asegúrate de tener seleccionada la versión correcta del juego e inicia sesión con tu cuenta (Premium o <a href="https://tarquitet.gitbook.io/builtechaft-wiki/soporte/1.-sobre-launchers/1.4.-cuenta-ely.by" target="_blank" class="text-btc-orange font-bold hover:text-white underline underline-offset-2 transition-colors">Ely.by</a>).',
-            "Ve a la pestaña de 'Multijugador' y haz clic en 'Agregar servidor'.",
-            "Pega la IP que copiaste arriba en el campo de 'Dirección del servidor'.",
-            "Haz clic en 'Hecho', selecciona Builtechraft y únete a la partida."
-        ],
-        'bedrock': [
-            `Abre Minecraft Bedrock Edition en tu PC o dispositivo móvil. <a href="https://tarquitet.gitbook.io/builtechaft-wiki/guias/3.-como-unirse-al-servidor/3.2.-bedrock" target="_blank" class="text-blue-400 hover:text-white font-bold text-xs uppercase tracking-widest ml-1 transition-colors underline underline-offset-2">Ver Guía Completa</a>`,
-            "Toca 'Jugar' y dirígete a la pestaña superior de 'Servidores'.",
-            "Baja hasta el final de la lista y presiona el botón 'Añadir servidor'.",
-            "Ingresa el nombre que quieras, pega la IP y escribe el Puerto que aparece en esta página.",
-            "Guarda el servidor en tu lista y presiona unirse."
-        ]
+    let serverConfig = { 
+        survival: {
+            javaIp: loadingLabel, 
+            bedrockIp: loadingLabel
+        },
+        creative: {
+            javaIp: loadingLabel, 
+            bedrockIp: loadingLabel
+        },
+        port: '19132',
+        currentPlatform: 'java',
+        currentWorld: 'survival'
     };
 
-    function renderStepsList(platform) {
-        const container = document.getElementById('steps-content');
-        if (!container) return;
-        
-        container.innerHTML = stepsData[platform].map((text, index) => `
-            <div class="step-list-item">
-                <div class="step-number">${index + 1}</div>
-                <p class="text-zinc-300 text-sm md:text-base font-medium leading-relaxed pt-1">${text}</p>
-            </div>
-        `).join('');
-    }
+    function updateDisplay() {
+        const { currentPlatform, currentWorld } = serverConfig;
+        const javaIpBox = document.getElementById('java-display-container');
+        const bedrockIpBox = document.getElementById('bedrock-display-container');
+        const javaSteps = document.getElementById('steps-container-java');
+        const bedrockSteps = document.getElementById('steps-container-bedrock');
+        const worldLabelJava = document.getElementById('world-label-java');
+        const worldLabelBedrock = document.getElementById('world-label-bedrock');
 
-    function updateStepView() {
-        const javaContainer = document.getElementById('java-display-container');
-        const bedrockContainer = document.getElementById('bedrock-display-container');
+        // Actualizar labels de mundo
+        const worldName = currentWorld === 'survival' ? survivalLabel : creativeLabel;
+        if (worldLabelJava) worldLabelJava.textContent = worldName;
+        if (worldLabelBedrock) worldLabelBedrock.textContent = worldName;
 
         if (currentPlatform === 'java') {
-            javaContainer.style.display = 'flex';
-            bedrockContainer.style.display = 'none';
-            document.getElementById('step-java-ip').innerText = serverConfig.javaIp;
+            javaIpBox.style.display = 'flex';
+            bedrockIpBox.style.display = 'none';
+            
+            javaSteps.classList.remove('hidden');
+            javaSteps.classList.add('flex');
+            bedrockSteps.classList.remove('flex');
+            bedrockSteps.classList.add('hidden');
+            
+            document.getElementById('step-java-ip').innerText = serverConfig[currentWorld].javaIp;
         } else {
-            javaContainer.style.display = 'none';
-            bedrockContainer.style.display = 'flex';
-            document.getElementById('step-bedrock-ip').innerText = serverConfig.bedrockIp;
+            javaIpBox.style.display = 'none';
+            bedrockIpBox.style.display = 'flex';
+            
+            javaSteps.classList.remove('flex');
+            javaSteps.classList.add('hidden');
+            bedrockSteps.classList.remove('hidden');
+            bedrockSteps.classList.add('flex');
+
+            document.getElementById('step-bedrock-ip').innerText = serverConfig[currentWorld].bedrockIp;
             document.getElementById('step-bedrock-port').innerText = serverConfig.port;
         }
-
-        renderStepsList(currentPlatform);
     }
 
-    // Inicializar
-    renderStepsList('java');
-
+    // Listener para configuración del servidor
     window.addEventListener('btc:config-loaded', (e) => {
         const data = e.detail;
-        serverConfig.javaIp = data.JavaIP || serverConfig.javaIp;
-        serverConfig.bedrockIp = data.BedrockIP || serverConfig.bedrockIp;
+        
+        // SURVIVAL
+        serverConfig.survival.javaIp = data.JavaSmp || serverConfig.survival.javaIp;
+        serverConfig.survival.bedrockIp = data.BedrockSmp || serverConfig.survival.bedrockIp;
+        
+        // CREATIVO
+        serverConfig.creative.javaIp = data.JavaCreative || serverConfig.creative.javaIp;
+        serverConfig.creative.bedrockIp = data.BedrockCreative || serverConfig.creative.bedrockIp;
+        
+        // Puerto
         serverConfig.port = data.BedrockPort || serverConfig.port;
 
-        updateStepView();
-
-        if (data.isBedrock) {
+        // Mostrar tab de Bedrock si hay puerto
+        if (data.isBedrock === true) {
             document.getElementById('bedrock-tab-btn')?.classList.remove('hidden');
         }
+
+        updateDisplay();
     });
 
-    // Lógica de Pestañas
-    document.querySelectorAll('.step-tab-btn').forEach(tab => {
+    // Tabs de mundo (Survival ↔ Creativo) — VERSION CUADRADA
+    document.querySelectorAll('#world-tabs .world-tab').forEach(tab => {
         tab.addEventListener('click', (e) => {
-            // Reiniciar botones
-            document.querySelectorAll('.step-tab-btn').forEach(t => {
-                t.classList.remove('steps-tab-active');
-                t.classList.add('steps-tab-inactive');
-            });
             const target = e.currentTarget;
-            target.classList.remove('steps-tab-inactive');
-            target.classList.add('steps-tab-active');
-            
-            currentPlatform = target.getAttribute('data-target') || 'java';
-            updateStepView();
+            const newWorld = target.getAttribute('data-world') || 'survival';
+            if (newWorld === serverConfig.currentWorld) return;
+
+            // Actualizar estado
+            serverConfig.currentWorld = newWorld;
+
+            // Actualizar visual
+            document.querySelectorAll('#world-tabs .world-tab').forEach(t => {
+                const isActive = t === target;
+                t.classList.toggle('is-active', isActive);
+                t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            updateDisplay();
         });
     });
 
-    // Función de copiado
+    // Función para copiar al portapapeles
     window.copyGeneric = async function(elementId, btnElement) {
         const textEl = document.getElementById(elementId);
         if (!textEl || !btnElement) return;
@@ -153,7 +284,7 @@
         await navigator.clipboard.writeText(textEl.innerText);
         const originalText = btnElement.innerText;
         
-        btnElement.innerText = '¡COPIADO!';
+        btnElement.innerText = copiedLabel;
         btnElement.classList.add('bg-green-500', 'text-white', 'border-green-500');
         btnElement.classList.remove('bg-white/10', 'hover:bg-btc-orange', 'hover:bg-blue-500');
 

@@ -1,23 +1,95 @@
 ---
-// src/pages/index.astro
 import Layout from '../layouts/Layout.astro';
 import ConfigLoader from '../components/ip/ConfigLoader.astro';
-import Hero from '../components/home/Hero.astro';
+import Hero from '../components/home/HeroO.astro';
 import StatsRow from '../components/home/StatsRow.astro';
 import WelcomeSection from '../components/home/WelcomeSection.astro';
 import CategoryCards from '../components/home/CategoryCards.astro';
+import HowToSection from '../components/ip/HowToSection.astro';
+import VisionBanner from '../components/about/VisionBanner.astro';
+import WorldsGrid from '../components/about/WorldsGrid.astro';
+import ModsAndDatapacks from '../components/about/ModsAndDatapacks.astro';
+import Staff from '../components/about/Staff.astro';
+import Roadmap from '../components/about/Roadmap.astro'; // Ajusta la ruta si es necesario
+import ComparisonCards from '../components/about/ComparisonCards.astro';
+import Modpack from '../components/about/Modpack.astro';
+import DonateBanner from '../components/donation/DonationMini.astro';
+import { getDictionary, getLocaleFromPath } from '../lib/i18n';
+
+const lang = getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(lang);
 ---
 
-<Layout title="Inicio | Builtechraft SMP" description="Servidor Survival Semi-Vanilla privado enfocado en la creatividad y la ingeniería. Acceso exclusivo por Whitelist." image="/images/logo-text.webp">
+<Layout title={dict.home.page.title} description={dict.home.page.description} lang={lang}>
+  <main class="min-h-screen bg-theme-app text-theme-main">
     
+    <Hero description={dict.home.hero.description} />
+    <VisionBanner />
+    <WelcomeSection />
+    <CategoryCards />
+    <WorldsGrid />
+
+    <!-- Mods y Comparativa -->
+    <section id="mods" class="container mx-auto px-6 max-w-7xl py-16">
+      <div class="text-center mb-10 mt-16">
+        <span class="px-4 py-1.5 rounded-full border border-btc-orange/30 bg-btc-orange/10 text-btc-orange text-[10px] font-bold uppercase tracking-[0.2em] mb-3 inline-block">
+          {dict.home.page.comparisonBadge}
+        </span>
+        <h3 class="text-3xl md:text-4xl font-display font-bold uppercase tracking-tight text-theme-main">
+          {dict.home.page.comparisonTitle}
+        </h3>
+        <p class="text-theme-muted mt-3 max-w-2xl mx-auto leading-relaxed">
+          {dict.home.page.comparisonDescription}
+        </p>
+      </div>
+      <ComparisonCards />
+
+      <div class="text-center mb-12 mt-16">
+        <span class="px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-3 inline-block">
+          {dict.home.page.modsBadge}
+        </span>
+        <h2 class="text-4xl font-display font-bold uppercase tracking-tight text-theme-main">
+          {dict.home.page.modsTitle}
+        </h2>
+        <p class="text-theme-muted mt-3 max-w-2xl mx-auto leading-relaxed">
+          {dict.home.page.modsDescription}
+        </p>
+      </div>
+      <ModsAndDatapacks />
+    </section>
+
+    <!-- Modpack -->
+    <section id="modpack">
+      <Modpack />
+    </section>
+
+    <!-- 1. STAFF (Arriba de todo en este bloque final) -->
+    <section id="staff" class="py-16">
+      <Staff />
+    </section>
+
+    <!-- 2. ROADMAP (Arriba de HowTo) -->
+    <section class="container mx-auto px-6 max-w-6xl py-24">
+      <div class="text-center mb-12">
+        <span class="px-4 py-1.5 rounded-full border border-btc-orange/30 bg-btc-orange/10 text-btc-orange text-[10px] font-bold uppercase tracking-[0.2em] mb-3 inline-block">
+          Roadmap
+        </span>
+        <h2 class="text-4xl font-display font-bold uppercase tracking-tight text-theme-main">
+          {dict.home.page.roadmapTitle}
+        </h2>
+        <p class="text-theme-muted mt-3 max-w-2xl mx-auto leading-relaxed">
+          {dict.home.page.roadmapDescription}
+        </p>
+      </div>
+      <!-- El componente Roadmap se renderiza aquí -->
+      <Roadmap />
+    </section>
+
+    <!-- 3. HOW TO SECTION (Arriba de los banners) -->
+    <HowToSection />
+
+    <!-- 5. CONFIG LOADER / FOOTER -->
     <ConfigLoader />
     
-    <Hero />
-
-    <StatsRow />
-
-    <WelcomeSection />
-
-    <CategoryCards />
-
+  </main>
 </Layout>

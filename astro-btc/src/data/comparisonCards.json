@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "type": "mods",
+      "translationKey": "mods",
+      "icon": "🔧",
+      "color": "red"
+    },
+    {
+      "type": "plugins",
+      "translationKey": "plugins",
+      "icon": "🔌",
+      "color": "yellow"
+    },
+    {
+      "type": "datapacks",
+      "translationKey": "datapacks",
+      "icon": "📦",
+      "color": "emerald",
+      "highlighted": true
+    }
+  ],
+
+  "modsLink": {
+    "translationKey": "modsLink",
+    "linkKey": "aboutModsDatapacks"
+  },
+
+  "wikiLink": {
+    "translationKey": "wikiLink",
+    "linkKey": "wikiComparativa"
+  }
+}

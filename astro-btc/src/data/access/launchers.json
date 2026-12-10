@@ -1,0 +1,157 @@
+{
+  "step": 5,
+  "type": "grid",
+  "translationKey": "launchers",
+  "items": [
+    {
+      "id": "prismlauncher",
+      "icon": "⚙️",
+      "translationKey": "prismlauncher",
+      "image": "/images/access/launchers/prism.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://prismlauncher.org/"
+    },
+    {
+      "id": "elyby",
+      "icon": "🦅",
+      "translationKey": "elyby",
+      "image": "/images/access/launchers/elyprism.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["elyby"],
+      "downloadUrl": "https://ely.by/"
+    },
+    {
+      "id": "sklauncher",
+      "icon": "🚀",
+      "translationKey": "sklauncher",
+      "image": "/images/access/launchers/sklauncher.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["invalid"],
+      "downloadUrl": "https://skmedix.pl/"
+    },
+    {
+      "id": "tlauncher",
+      "icon": "",
+      "translationKey": "tlauncher",
+      "image": "/images/access/launchers/tlauncher.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["invalid"],
+      "downloadUrl": "https://tlauncher.org/"
+    },
+    {
+      "id": "tllegacy",
+      "icon": "",
+      "translationKey": "tllegacy",
+      "image": "/images/access/launchers/tlegacy.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["invalid"],
+      "downloadUrl": "https://llaun.ch/en"
+    },
+    {
+      "id": "official",
+      "icon": "🛡️",
+      "translationKey": "official",
+      "image": "/images/access/launchers/official.avif",
+      "editions": ["java", "bedrock"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium"],
+      "downloadUrl": "https://www.minecraft.net/en-us/download"
+    },
+    {
+      "id": "bedrock-android",
+      "icon": "",
+      "translationKey": "bedrock-android",
+      "image": "/images/access/launchers/bedrock-android.avif",
+      "editions": ["bedrock"],
+      "platforms": ["mobile"],
+      "accountTypes": ["premium"],
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
+    },
+    {
+      "id": "bedrock-ios",
+      "icon": "🍎",
+      "translationKey": "bedrock-ios",
+      "image": "/images/access/launchers/bedrock-ios.avif",
+      "editions": ["bedrock"],
+      "platforms": ["mobile"],
+      "accountTypes": ["premium"],
+      "downloadUrl": "https://apps.apple.com/us/app/minecraft/id479516143"
+    },
+    {
+      "id": "MJlauncher",
+      "icon": "📱",
+      "translationKey": "MJlauncher",
+      "image": "/images/access/launchers/mjlauncher.avif",
+      "editions": ["java"],
+      "platforms": ["mobile"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://play.google.com/store/apps/details?id=git.artdeell.mjlaunch&hl=en-US"
+    },
+    {
+      "id": "xmlc",
+      "icon": "⚙️",
+      "translationKey": "xmlc",
+      "image": "/images/access/launchers/xmlc.avif",
+      "editions": ["java", "bedrock"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://xmcl.app/en/"
+    },
+    {
+      "id": "Freesm",
+      "icon": "⚙️",
+      "translationKey": "Freesm",
+      "image": "/images/access/launchers/freesm.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://freesmlauncher.org/"
+    },
+    {
+      "id": "Modrinth-offline",
+      "icon": "⚙️",
+      "translationKey": "Modrinth-offline",
+      "image": "/images/access/launchers/modrinth.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://migurinth.miguvt.com/"
+    },
+    {
+      "id": "Modrinth",
+      "icon": "⚙️",
+      "translationKey": "Modrinth",
+      "image": "/images/access/launchers/modrinth.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium"],
+      "downloadUrl": "https://modrinth.com/app"
+    },
+    {
+      "id": "horizon",
+      "icon": "⚙️",
+      "translationKey": "Horizon",
+      "image": "/images/access/launchers/horizon.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium"],
+      "downloadUrl": "https://playhorizon.dev/"
+    },
+    {
+      "id": "horizon-elyby",
+      "icon": "⚙️",
+      "translationKey": "Horizon Elyby",
+      "image": "/images/access/launchers/horizon.avif",
+      "editions": ["java"],
+      "platforms": ["pc"],
+      "accountTypes": ["premium", "elyby"],
+      "downloadUrl": "https://github.com/kkerneldev/Elyhorizon/releases"
+    }
+  ]
+}

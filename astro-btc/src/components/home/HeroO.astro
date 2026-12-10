@@ -1,0 +1,37 @@
+---
+// src/components/home/Hero.astro
+import links from '../../data/links.json';
+
+interface Props {
+    description: string;
+}
+
+const { description } = Astro.props;
+
+// Helper to find dynamic keys in the nested structure and always return a string
+const getLink = (key: string | undefined | null): string => {
+    if (!key) return '#';
+    const l = links as any;
+    if (typeof l[key] === 'string') return l[key];
+    for (const cat of Object.values(l)) {
+        if (typeof cat === 'object' && cat !== null && !Array.isArray(cat) && typeof (cat as any)[key] === 'string') {
+            return (cat as any)[key];
+        }
+    }
+    return '#';
+};
+
+const bgImage = `url('${links.assets.heroBackground}')`;
+---
+
+<section id="inicio" class="hero-section">
+    <div class="hero-bg-image" style={{ backgroundImage: bgImage }}></div>
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+        <img src={links.assets.logoText} alt="Builtechraft" class="hero-logo" />
+        
+        <p class="hero-description">{description}</p>
+
+    </div>
+</section>

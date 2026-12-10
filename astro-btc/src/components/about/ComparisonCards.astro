@@ -1,0 +1,78 @@
+---
+import cards from '../../data/comparisonCards.json';
+import links from '../../data/links.json';
+import { getDictionary, getLocaleFromPath, localizePath } from '../../lib/i18n';
+
+const dict = getDictionary(getLocaleFromPath(Astro.url.pathname));
+const getLocalizedCard = (translations: any, key: string) => translations[key];
+
+const getLink = (key: string | undefined | null): string => {
+  if (!key) return '#';
+  const l = links as any;
+  const find = (obj: any): string | null => {
+    for (const [k, v] of Object.entries(obj)) {
+      if (k === key && typeof v === 'string') return v;
+      if (typeof v === 'object' && v !== null) {
+        const r = find(v);
+        if (r) return r;
+      }
+    }
+    return null;
+  };
+  return find(l) || '#';
+};
+
+const getColorClasses = (color: string) => {
+  switch (color) {
+    case 'red': return { text: 'text-red-400', border: 'border-red-500/30' };
+    case 'yellow': return { text: 'text-btc-yellow', border: 'border-btc-yellow/30' };
+    case 'emerald': return { text: 'text-emerald-400', border: 'border-emerald-500/30' };
+    default: return { text: 'text-theme-main', border: 'border-theme-1' };
+  }
+};
+---
+
+<div class="mt-12">
+
+  <!-- Tarjetas: carrusel en móvil, grid en desktop -->
+  <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 hide-scrollbar scroll-snap-x snap-mandatory">
+    {cards.cards.map((card: any) => {
+      const copy = getLocalizedCard(dict.home.comparison.cards, card.translationKey) || card;
+      const colors = getColorClasses(card.color);
+      return (
+        <div class={`card-retro ${colors.border} ${card.highlighted ? 'border-btc-orange/50' : ''} flex flex-col min-w-[280px] md:min-w-0 snap-center`}>
+          <span class="text-5xl mb-4 block">{card.icon}</span>
+          <h3 class={`text-xl font-display font-bold uppercase tracking-tight mb-1 ${colors.text}`}>
+            {copy.title}
+          </h3>
+          <p class="text-xs text-theme-muted uppercase tracking-widest mb-3">
+            {copy.subtitle}
+          </p>
+          <p class="text-sm text-theme-muted leading-relaxed mb-4 flex-grow">
+            {copy.summary}
+          </p>
+          <p class={`text-sm font-bold ${colors.text} mt-auto pt-3`}>
+            {copy.verdict}
+          </p>
+        </div>
+      );
+    })}
+  </div>
+
+  <!-- Botones -->
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+    <a 
+      href={localizePath(getLink(cards.modsLink.linkKey), getLocaleFromPath(Astro.url.pathname))}
+      class="btn-retro inline-flex items-center gap-3"
+    >
+      {getLocalizedCard(dict.home.comparison, cards.modsLink.translationKey)}
+    </a>
+
+    <a 
+      href={localizePath(getLink(cards.wikiLink.linkKey), getLocaleFromPath(Astro.url.pathname))}
+      class="btn-retro inline-flex items-center gap-3"
+    >
+      {getLocalizedCard(dict.home.comparison, cards.wikiLink.translationKey)}
+    </a>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+{
+  "step": 4,
+  "type": "grid",
+  "translationKey": "account",
+  "items": [
+    {
+      "id": "premium",
+      "icon": "✅",
+      "translationKey": "premium",
+      "image": "/images/access/account/premium.avif",
+      "editions": ["java", "bedrock"]
+    },
+    {
+      "id": "elyby",
+      "icon": "🦅",
+      "translationKey": "elyby",
+      "image": "/images/access/account/elyby.avif",
+      "editions": ["java"]
+    },
+    {
+      "id": "invalid",
+      "icon": "⚠️",
+      "translationKey": "invalid",
+      "image": "/images/access/account/invalid.avif",
+      "editions": ["java", "bedrock"]
+    }
+  ]
+}

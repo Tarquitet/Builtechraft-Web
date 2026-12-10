@@ -1,0 +1,80 @@
+{
+  "step": 6,
+  "type": "guide",
+  "translationKey": "guide",
+  "items": [
+    {
+      "id": "java",
+      "edition": "java",
+      "translationKey": "java",
+      "steps": [
+        {
+          "icon": "🔐",
+          "image": "/images/access/guide/guide-java-step1.avif"
+        },
+        {
+          "icon": "➕",
+          "image": "/images/access/guide/guide-java-step2.avif"
+        },
+        {
+          "icon": "🌐",
+          "image": "/images/access/guide/guide-java-step3.avif"
+        },
+        {
+          "icon": "🚀",
+          "image": "/images/access/guide/guide-java-step5.avif"
+        },
+        {
+          "icon": "🛑",
+          "image": "/images/access/guide/guide-java-step4.avif"
+        }
+      ]
+    },
+    {
+      "id": "bedrock",
+      "edition": "bedrock",
+      "translationKey": "bedrock",
+      "steps": [
+        {
+          "icon": "🎮",
+          "image": "/images/access/guide/guide-bedrock-step1.avif"
+        },
+        {
+          "icon": "",
+          "image": "/images/access/guide/guide-bedrock-step2.avif"
+        },
+        {
+          "icon": "➕",
+          "image": "/images/access/guide/guide-bedrock-step3.avif"
+        },
+        {
+          "icon": "🚀",
+          "image": "/images/access/guide/guide-bedrock-step4.avif"
+        },
+        {
+          "icon": "",
+          "image": "/images/access/guide/guide-bedrock-step5.avif"
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "account": "invalid",
+      "translationKey": "invalid",
+      "steps": [
+        {
+          "icon": "⚠️",
+          "image": "/images/access/guide/guide-invalid-step1.avif"
+        },
+        {
+          "icon": "📋",
+          "image": "/images/access/guide/guide-invalid-step2.avif"
+        },
+        {
+          "icon": "🔄",
+          "image": "/images/access/guide/guide-invalid-step3.avif"
+        }
+      ]
+    }
+  ]
+}

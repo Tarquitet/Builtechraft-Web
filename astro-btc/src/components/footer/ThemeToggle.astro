@@ -1,0 +1,100 @@
+---
+// src/components/footer/ThemeToggle.astro
+import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
+
+const dict = getDictionary(getLocaleFromPath(Astro.url.pathname));
+---
+
+<div class="theme-toggle" role="radiogroup" aria-label={dict.common.theme.group}>
+  <button class="tt-btn" data-set-theme="light" role="radio" title={dict.common.theme.light} aria-label={dict.common.theme.light}>
+    <span class="tt-swatch tt-light"></span>
+  </button>
+  <button class="tt-btn" data-set-theme="dark" role="radio" title={dict.common.theme.midnight} aria-label={dict.common.theme.midnight}>
+    <span class="tt-swatch tt-dark"></span>
+  </button>
+  <button class="tt-btn" data-set-theme="black" role="radio" title={dict.common.theme.black} aria-label={dict.common.theme.black}>
+    <span class="tt-swatch tt-black"></span>
+  </button>
+</div>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .tt-btn {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+
+  /* Círculos SIEMPRE con marco propio: visibles en cualquier tema */
+  .tt-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .tt-light { background: #f4f4f5; border: 2px solid #a1a1aa; }
+  .tt-dark  { background: #25657d; border: 2px solid #466193; }
+  .tt-black { background: #0a0a0a; border: 2px solid #676769; }
+
+  /* HOVER: ahora sí se nota el cursor encima */
+  .tt-btn:hover { background: rgba(128, 128, 128, .18); }
+  .tt-btn:hover .tt-swatch { transform: scale(1.18); }
+
+  /* Foco por teclado (accesibilidad) */
+  .tt-btn:focus-visible {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
+  }
+
+  /* SELECCIONADO: marco naranja + brillo */
+  .tt-btn.is-active {
+    border-color: var(--text-accent);
+    background: rgba(249, 115, 22, .12);
+    box-shadow: 0 0 10px rgba(249, 115, 22, .35);
+  }
+  .tt-btn.is-active .tt-swatch {
+    border-color: var(--text-accent);
+    box-shadow: 0 0 8px rgba(249, 115, 22, .8);
+  }
+</style>
+
+<script>
+  function updateToggles() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    document.querySelectorAll('.theme-toggle').forEach((group) => {
+      group.querySelectorAll('.tt-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-set-theme') === current;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+    });
+  }
+
+  function applyTheme(theme: string) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    updateToggles();
+  }
+
+  document.querySelectorAll('.tt-btn').forEach((btn) => {
+    btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-set-theme') || 'dark'));
+  });
+
+  updateToggles();
+</script>

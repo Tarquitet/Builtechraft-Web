@@ -1,42 +1,19 @@
 {
   "main": [
-    { "id": "inicio", "name": "Inicio", "href": "/#inicio", "isExternal": false },
-    {
-      "id": "nosotros",
-      "name": "Nosotros",
-      "hasDropdown": true,
-      "dropdownKey": "about_drop"
-    },
-    {
-      "id": "guias",
-      "name": "Wiki & Guías",
-      "hasDropdown": true,
-      "dropdownKey": "wiki_drop"
-    },
-    {
-      "id": "mapas",
-      "name": "Mapas",
-      "hasDropdown": true,
-      "dropdownKey": "maps_drop"
-    },
-    { "id": "donaciones", "name": "Donar", "keyLink": "donate", "isExternal": true, "hexColor": "#ec4899" },
-    { "id": "discord", "name": "Discord", "keyLink": "discord", "isExternal": true, "hexColor": "#5865F2" }
+    { "id": "home", "keyLink": "inicio", "localized": true },
+    { "id": "about", "keyLink": "about", "localized": true },
+    { "id": "maps", "keyLink": "aboutMundos", "localized": true },
+    { "id": "donate", "keyLink": "donate", "isExternal": true, "localized": false },
+    { "id": "rules", "keyLink": "rules", "localized": true },
+    { "id": "discord", "keyLink": "discord", "isExternal": true, "localized": false },
+    { "id": "wiki", "keyLink": "wiki", "localized": true, "isPrimary": true },
+    { "id": "play", "keyLink": "ingreso", "localized": true, "isPrimary": true }
   ],
   "dropdowns": {
-    "about_drop": [
-      { "name": "El Servidor", "href": "/about" },
-      { "name": "Staff Oficial", "href": "/about#staff" },
-      { "name": "Mundos", "href": "/about#mundos" }
-    ],
     "wiki_drop": [
-      { "name": "Inicio de la Wiki", "keyLink": "wikiHome", "isExternal": true },
-      { "name": "Cómo Entrar / IP", "keyLink": "wikiComoEntrar", "isExternal": true },
-      { "name": "Solicitar Whitelist", "keyLink": "wikiWhitelist", "isExternal": true },
-      { "name": "Normativas", "keyLink": "wikiReglas", "isExternal": true }
-    ],
-    "maps_drop": [
-      { "name": "Mapa Survival", "keyLink": "mapaSurvival", "isExternal": true },
-      { "name": "Mapa Creativo", "keyLink": "mapaCreativo", "isExternal": true }
+      { "id": "wikiPortal", "keyLink": "wiki", "localized": true, "isPrimary": true },
+      { "id": "faq", "keyLink": "wikiFaq", "localized": true },
+      { "id": "history", "keyLink": "wikiHistoria", "localized": true }
     ]
   }
 }

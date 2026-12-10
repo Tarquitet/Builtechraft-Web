@@ -1,10 +1,100 @@
 {
-  "discord": "https://discord.gg/4KzRH5DPzx",
-  "wikiHome": "https://builtechraftwiki.tarquitet.com/",
-  "wikiComoEntrar": "https://builtechraftwiki.tarquitet.com/getting-started/como-unirse/01-como-hacerlo/",
-  "wikiWhitelist": "https://builtechraftwiki.tarquitet.com/getting-started/acceso-whitelist/",
-  "wikiReglas": "https://builtechraftwiki.tarquitet.com/normativas",
-  "mapaSurvival": "http://btcsmpmap.tarquitet.com:25625",
-  "mapaCreativo": "http://btccreativemap.tarquitet.com:25674",
-  "donate": "https://ko-fi.com/tarquitet"
+  "assets": {
+    "defaultAvatar": "https://ui-avatars.com/api/?name=Staff&background=18181b&color=fff&size=150",
+    "favicon": "/images/favicon.png",
+    "heroBackground": "/images/gallery/2_1.avif",
+    "howtoBackground": "/images/gallery/2_4.avif",
+    "logoText": "/images/logo-text.webp",
+    "visionBackground": "/images/gallery/2_3.avif"
+  },
+  "developer": {
+    "web": "https://web.tarquitet.com"
+  },
+  "launchers": {
+    "elyprism": {
+      "icon": "https://elyprismlauncher.github.io/assets/svg/icon.svg",
+      "url": "https://elyprismlauncher.github.io/"
+    },
+    "modrinthApp": {
+      "icon": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.modrinth.com%2Fmodrinth-new.png&f=1&nofb=1&ipt=7988d8dc4e111041a1e7f4c1da1ae26c4ae8c4ca4dd374c6ac3e79872af8bf3c",
+      "url": "https://modrinth.com/app"
+    },
+    "prism": {
+      "icon": "https://prismlauncher.org/_astro/logo.CWs3Bi2E_Z1HYzg2.svg",
+      "url": "https://prismlauncher.org/"
+    }
+  },
+  "maps": {
+    "creative": "http://btccreativemap.tarquitet.com:25674",
+    "survival": "http://btcsmpmap.tarquitet.com:25625"
+  },
+  "modpack": {
+    "apiProject": "https://api.modrinth.com/v2/project/",
+    "bobbyCache": "https://dub.sh/bobby_btc",
+    "url": "https://modrinth.com/modpack/btc-client"
+  },
+  "pages": {
+    "inicio": "/#inicio",
+    "about": "/#vision",
+    "aboutMundos": "/#mundos",
+    "aboutMods": "/#mods",
+    "aboutModsDatapacks": "/#lista-mods",
+    "aboutModpack": "/#modpack",
+    "aboutStaff": "/#staff",
+    "aboutRoadmap": "/#roadmap",
+    "ingreso": "/#ingreso",
+    "rules": "/rules",
+    "wiki": "/wiki"
+  },
+  "social": {
+    "discord": "https://discord.gg/4KzRH5DPzx",
+    "donate": "https://ko-fi.com/tarquitet"
+  },
+  "wiki": {
+    "homeExternal": "https://builtechraftwiki.tarquitet.com/",
+    "homeInternal": "/wiki",
+
+    "cuentaNoPremium": "/#ingreso",
+    "cuentaPremium": "/#ingreso",
+    "wikiBobby": "/wiki/server-data/articles/que-usa-el-servidor#bobby",
+    "wikiCabezas": "/wiki/features/articles/cabezas-decorativas",
+    "wikiComandoPlayer": "/wiki/features/articles/comando-player",
+    "wikiComoUnirse": "/#ingreso",
+    "wikiComparativa": "/wiki/server-data/articles/que-usa-el-servidor",
+    "wikiCuenta": "/#ingreso",
+    "wikiCuentaElyBy": "/#ingreso",
+
+    "wikiDevComponentesBasicos": "/wiki/how2wiki/articles/componentes-basicos",
+    "wikiDevComponentesCodigo": "/wiki/how2wiki/articles/componentes-codigo",
+    "wikiDevComponentesInteractivos": "/wiki/how2wiki/articles/componentes-interactivos",
+    "wikiDevComponentesMedia": "/wiki/how2wiki/articles/componentes-media",
+    "wikiDevEscribir": "/wiki/how2wiki/articles/escribir-articulos",
+    "wikiDevGithub": "/wiki/how2wiki/articles/github-contribuir",
+    "wikiDevLinks": "/wiki/how2wiki/articles/links-entre-articulos",
+
+    "wikiDiscord": "https://discord.gg/4KzRH5DPzx",
+    "wikiEquipo": "/#staff",
+    "wikiFaq": "/wiki/community/articles/faq",
+    "wikiFundador": "/wiki/community/articles/fundador",
+    "wikiHistoria": "/wiki/community/articles/historia",
+    "wikiHistoriaInicio": "/wiki/community/articles/historia#2020-los-inicios",
+    "wikiInspiraciones": "/wiki/community/articles/inspiraciones",
+    "wikiLaunchers": "/#ingreso",
+    "wikiLaunchersNoPremium": "/#ingreso",
+    "wikiModpackTutorial": "/wiki/server-data/articles/instalacion-modpack",
+
+    "wikiListaMods": "/#mods",
+    "wikiLodestone": "/wiki/features/articles/lodestone-tp",
+    "wikiMecanicas": "/wiki/features",
+    "wikiModpack": "/#modpack",
+    "wikiMods": "/#mods",
+    "wikiPlanes": "/#roadmap",
+    "wikiQueEs": "/#vision",
+    "wikiQueUsa": "/wiki/server-data/articles/que-usa-el-servidor",
+    "wikiRegistro": "/wiki/how2use/articles/whitelist",
+    "wikiSentar": "/wiki/features/articles/sentar-y-montar",
+    "wikiSkins": "/wiki/server-data/articles/cambiar-tu-skin",
+    "wikiWaypoints": "/wiki/features/articles/waypoints-y-mapa",
+    "wikiWhitelist": "/wiki/how2use/articles/whitelist"
+  }
 }

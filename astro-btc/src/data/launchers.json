@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Modrinth App",
+    "badge": "Premium",
+    "urlKey": "launchers.modrinthApp.url",
+    "iconKey": "launchers.modrinthApp.icon",
+    "iconFallback": "🟢",
+    "isImage": true,
+    "isSupported": true,
+    "textClass": "",
+    "badgeColor": "var(--text-modrinth)"
+  },
+  {
+    "name": "Prism Launcher",
+    "badge": "Premium",
+    "urlKey": "launchers.prism.url",
+    "iconKey": "launchers.prism.icon",
+    "iconFallback": "🟦",
+    "isImage": true,
+    "isSupported": true,
+    "textClass": "",
+    "badgeColor": "var(--text-muted)"
+  },
+  {
+    "name": "ElyPrism",
+    "badge": "No-Premium",
+    "urlKey": "launchers.elyprism.url",
+    "iconKey": "launchers.elyprism.icon",
+    "iconFallback": "🟠",
+    "isImage": true,
+    "isSupported": true,
+    "textClass": "text-btc-orange",
+    "badgeColor": "var(--text-accent)"
+  },
+  {
+    "name": "TLauncher",
+    "badge": "No Soportado",
+    "urlKey": null,
+    "iconKey": null,
+    "iconFallback": "❌",
+    "isImage": false,
+    "isSupported": false,
+    "textClass": "",
+    "badgeColor": "#f87171"
+  }
+]

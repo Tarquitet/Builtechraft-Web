@@ -1,0 +1,82 @@
+﻿{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "play": "Play",
+    "maps": "Maps",
+    "wiki": "Wiki",
+    "discord": "Discord",
+    "donate": "Support",
+    "survivalMap": "Survival",
+    "creativeMap": "Creative",
+    "wikiPortal": "Wiki Portal",
+    "rules": "Rules",
+    "faq": "FAQ",
+    "history": "Our History",
+    "menu": "Menu",
+    "backToTop": "Back to top",
+    "switchToEnglish": "Switch to English",
+    "switchToSpanish": "Switch to Spanish"
+  },
+  "footer": {
+    "unrelatedToMojang": "Not affiliated with Mojang",
+    "rules": "Rules",
+    "donate": "Support",
+    "madeWithLove": "Made with ❤ by"
+  },
+  "theme": {
+    "group": "Change page theme",
+    "light": "Light theme",
+    "midnight": "Midnight theme",
+    "black": "Black theme"
+  },
+  "seoDescription": "Builtechraft SMP: a private Minecraft server focused on survival, building, engineering, and community.",
+  "keywords": "Minecraft, Minecraft Server, Technical, Creative, Builtechraft, Fabric, SMP, Colombia, English, Modrinth, Modpack",
+  "wiki": {
+    "copy": "Copy",
+    "copyCommand": "Copy command",
+    "copied": "Copied!",
+    "defaultMapTitle": "Server map",
+    "quickTitle": "Quick wiki",
+    "quickDescription": "Short, practical guides to help you find answers quickly.",
+    "quickItems": ["Install the modpack in 3 steps", "How to configure Bobby", "Basic server commands"],
+    "fullTitle": "Complete wiki",
+    "fullDescription": "Technical documentation with screenshots, videos, and in-depth explanations.",
+    "fullItems": ["Step-by-step guides with images", "Advanced configurations", "Troubleshooting"],
+    "viewArticles": "View articles",
+    "openFullWiki": "Open the complete wiki",
+    "backToWiki": "← Back to the Wiki",
+    "backToCategoryPrefix": "← Back to",
+    "noArticles": "There are no articles in this category yet.",
+    "pageTitle": "Library",
+    "portalTitle": "Builtechraft documentation",
+    "portalDescription": "Choose a category to explore guides, tutorials, and technical documentation.",
+    "categoryFallback": "Explore articles in this category.",
+    "timelineMore": "Show more",
+    "timelineLess": "Show less",
+    "spoilerHint": "— click to reveal",
+    "navigation": "Breadcrumb navigation",
+    "updated": "Updated:"
+  },
+  "rules": {
+    "title": "Builtechraft rules",
+    "description": "These rules apply both on the Minecraft server and on Discord.",
+    "important": "Important information",
+    "section": "Section",
+    "loading": "Loading rules or temporarily unavailable.",
+    "scopeGame": "🎮 In-game",
+    "scopeDiscord": "💬 Discord",
+    "scopeBoth": "🌐 Both",
+    "missingContent": "Content missing",
+    "lastReviewed": "Last reviewed:",
+    "contact": "Questions about the rules? Contact us on"
+  },
+  "notFound": {
+    "title": "Chunk not found!",
+    "description": "Looks like you went beyond the edge of the map or a creeper blew up this page. No worries, the little fox gets carried away exploring too.",
+    "biome": "Biome: \"The Void\"",
+    "home": "Home",
+    "exploreWiki": "Explore the Wiki",
+    "report": "If you think this is a bug, report it on Discord and the little fox will thank you."
+  }
+}
