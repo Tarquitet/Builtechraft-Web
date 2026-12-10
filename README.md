@@ -1,79 +1,55 @@
-# Builtechraft - Landing Page
+# Builtechraft SMP
 
-Official source code for the **Builtechraft** landing page, a private Minecraft server with Crossplay integration. This project prioritizes performance and information clarity through a modular component architecture.
+[![Sitio web: BTC.TARQUIET.COM](https://img.shields.io/badge/WEB-BTC.TARQUIET.COM-orange?style=for-the-badge)](https://btc.tarquiet.com)
 
-## 🖼 Web Evolution & Versions
+Sitio del servidor privado de Minecraft Builtechraft. Aquí se presenta el proyecto y se reúne la información necesaria para conocer el servidor y unirse a la comunidad.
 
-### v1.0 - Academic Origins (1st Semester)
+<p align="center">
+  <img src="images/README/current-site.png" alt="Página actual de Builtechraft SMP" width="900">
+</p>
 
-_Developed while learning the fundamentals of HTML/CSS._
+## Qué incluye
 
-![](images/README/1771360430493.png)\### v2.0 - Visual Design (Dreamweaver Era)
+- Inicio con información del servidor y sus mundos.
+- Guía para entrar, elegir plataforma y seguir los pasos de acceso.
+- Normas, información del equipo, modpack y proyectos.
+- Wiki con artículos en español e inglés.
+- Navegación adaptable y selector de idioma.
 
-_Created in one week using Adobe Dreamweaver for a more structured visual approach._
+## Estructura del código
 
-![](images/README/1771360462555.png)\### v3.0 - Modern Engineering (Astro + AI)
+La aplicación está dentro de `astro-btc/`. Sus carpetas principales están organizadas por responsabilidad:
 
-_The current version. Developed in less than 3 days using Astro, React, and AI-assisted optimization._
+| Ruta | Contenido |
+| --- | --- |
+| `src/pages/` | Páginas del sitio: inicio, normas y secciones de la wiki. |
+| `src/components/` | Partes reutilizables de la interfaz, agrupadas por sección (`home`, `about`, `access`, `rules`, `wiki`, `navbar`, entre otras). |
+| `src/layouts/` | Estructura compartida entre páginas. |
+| `src/data/i18n/` | Textos traducidos para español e inglés. |
+| `src/data/wiki/` | Artículos y categorías de la wiki en formato MDX. |
+| `src/data/access/` | Datos JSON para los pasos y opciones de la guía de acceso. |
+| `src/data/links.json` | Enlaces, rutas y recursos compartidos por distintas secciones. |
+| `src/styles/` | Estilos globales. |
+| `public/images/` | Imágenes y recursos usados en el sitio. |
 
-![](images/README/1771360498692.png)\## 🛠 Technical Specifications
+Las páginas ensamblan componentes; los textos, enlaces y pasos se mantienen en archivos de datos para poder actualizarlos sin mezclar todo en la interfaz.
 
-- **Framework:** Astro (Islands Architecture).
-- **Frontend Logic:** React (Hooks for asynchronous state management).
-- **Styling:** Tailwind CSS (Responsive design and custom animations).
-- **Monitoring:** Real-time integration with `mcstatus.io` API.
+## Desarrollo
 
-## 🏗 Project Structure
+Se usa Bun para instalar dependencias y ejecutar el proyecto. Desde la raíz del repositorio:
 
-### Data Management (`src/config.js`)
+```bash
+cd astro-btc
+bun install
+bun run dev
+```
 
-Centralization of network parameters (IPs and ports) to ensure data consistency across the site.
+Para generar la versión de producción:
 
-### Status Monitor (`ServerStatus.jsx`)
-
-A dynamic component that executes parallel requests to validate server availability with built-in redundancy.
-
-### Access Section (`IPSection.astro`)
-
-Optimized connection interface featuring:
-
-- **Smart Indicators:** Automatic "Dull" styling if a platform is detected offline.
-- **Copiable UI:** Immediate feedback system for IP interactions.
-- **Onboarding Protocol:** Guided flow for Whitelist management and rule compliance.
-
----
-
-# Versión en Español
-
-Código fuente de la landing page de **Builtechraft**. Este proyecto prioriza el rendimiento y la claridad informativa mediante una arquitectura de componentes modulares.
-
-## 🖼 Evolución de la Web
-
-### v1.0 - Orígenes Académicos (1er Semestre)
-
-_Desarrollada durante el aprendizaje de fundamentos de HTML/CSS._
-
-![](images/README/1771360436877.png)\### v2.0 - Diseño Visual (Era Dreamweaver)
-
-_Creada en una semana utilizando Adobe Dreamweaver para un enfoque visual estructurado._
-
-![](images/README/1771360455204.png)\### v3.0 - Ingeniería Moderna (Astro + IA)
-
-_La versión actual. Desarrollada en menos de 3 días usando Astro, React y optimización asistida por IA._
-
-![](images/README/1771360509081.png)\## 🛠 Especificaciones Técnicas
-
-- **Framework:** Astro.
-- **Lógica:** React (Hooks para estados asíncronos).
-- **Estilos:** Tailwind CSS.
-- **Monitoreo:** API de `mcstatus.io`.
-
-## 🏗 Estructura del Proyecto
-
-- **Gestión de Datos:** Centralización de IPs y puertos en `src/config.js`.
-- **Monitor de Estado:** Validación paralela de disponibilidad del servidor.
-- **Sección de Acceso:** Interfaz con indicadores inteligentes (modo offline), sistema de copiado rápido y protocolo de ingreso para la Whitelist.
+```bash
+bun run build
+```
 
 ---
 
-**Developed by [Tarquitet](https://web.tarquitet.com)**
+Desarrollado por [Tarquitet](https://web.tarquitet.com).
