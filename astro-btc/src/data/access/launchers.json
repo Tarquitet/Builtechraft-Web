@@ -136,7 +136,7 @@
     {
       "id": "horizon",
       "icon": "⚙️",
-      "translationKey": "Horizon",
+      "translationKey": "horizon",
       "image": "/images/access/launchers/horizon.avif",
       "editions": ["java"],
       "platforms": ["pc"],
@@ -146,7 +146,7 @@
     {
       "id": "horizon-elyby",
       "icon": "⚙️",
-      "translationKey": "Horizon Elyby",
+      "translationKey": "horizon-elyby",
       "image": "/images/access/launchers/horizon.avif",
       "editions": ["java"],
       "platforms": ["pc"],
