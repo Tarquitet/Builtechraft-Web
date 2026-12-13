@@ -13,7 +13,12 @@
   },
   "hero": {
     "scrollDown": "Bajar",
-    "description": "Buscando el equilibrio entre la esencia de Minecraft y las mejoras que unen la creatividad artística con el ingenio."
+    "description": "Buscando el equilibrio entre la esencia de Minecraft y las mejoras que unen la creatividad artística con el ingenio.",
+    "buttons": {
+      "discord": "Discord",
+      "explore": "Ver más del servidor",
+      "play": "Jugar"
+    }
   },
   "welcome": {
     "title": "Qué es",
@@ -42,7 +47,7 @@
     "description": "Descubre las secciones principales y encuentra información sobre el servidor, sus mundos, mods, datapacks, equipo y roadmap.",
     "cards": {
       "worlds": {
-        "title": "Nuestros mundos",
+        "title": "Mapas",
         "desc": "Explora nuestros mapas de supervivencia y creativo en tiempo real."
       },
       "join": {
@@ -143,7 +148,9 @@
     "years": "Años",
     "since": "Desde 2020",
     "mods": "Mods y datapacks",
-    "currentVersion": "Versión actual"
+    "currentVersion": "Versión actual",
+    "geyser": "Cross-play",
+    "viaVersion": "Compatibilidad multiversión"
   },
   "mods": {
     "loading": "Sincronizando la base de datos...",

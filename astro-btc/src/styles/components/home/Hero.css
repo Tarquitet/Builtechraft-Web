@@ -1,0 +1,40 @@
+/* Fuente brutalista */
+  @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+  
+  .font-brutal {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Overlay dinámico: usa el color de fondo del tema con 85% de opacidad */
+  .hero-overlay {
+    background: color-mix(in srgb, var(--bg-section) 85%, transparent);
+  }
+
+  /* Colores del tema */
+  .text-accent { color: var(--text-accent); }
+  .text-muted { color: var(--text-muted); }
+  .text-main { color: var(--text-main); }
+
+  @keyframes slide-up {
+    0% { opacity: 0; transform: translateY(80px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes slide-right {
+    0% { opacity: 0; transform: translateX(80px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  .animate-slide-up { animation: slide-up 0.9s ease-out forwards; }
+  .animate-slide-right { animation: slide-right 0.9s ease-out forwards; }
+  .animate-fade-in { animation: fade-in 0.6s ease-out forwards; opacity: 0; }
+
+.hero-delay-150 { animation-delay: 0.15s; }
+.hero-delay-300 { animation-delay: 0.3s; }
+.hero-delay-800 { animation-delay: 0.8s; }

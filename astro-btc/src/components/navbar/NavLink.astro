@@ -1,4 +1,6 @@
 ---
+import '../../styles/components/navbar/NavLink.css';
+
 interface Props {
   href: string;
   label: string;
@@ -9,9 +11,8 @@ interface Props {
 }
 const { href, label, isActive = false, isExternal = false, isPlayButton = false, hexColor } = Astro.props;
 
-// Si hay hexColor, aplicamos las variables CSS personalizadas
-const customStyle = hexColor 
-  ? `--text-muted: ${hexColor}; --color-btc-orange: ${hexColor};` 
+const customStyle = hexColor
+  ? `--nav-color: ${hexColor};`
   : undefined;
 ---
 
@@ -25,6 +26,7 @@ const customStyle = hexColor
     isActive ? (isPlayButton ? 'bg-btc-orange text-white' : 'active') : ''
   ]}
   style={customStyle}
+  data-nav-color={hexColor ? '' : undefined}
 >
   {label}
   {!isPlayButton && <span class="nav-line"></span>}

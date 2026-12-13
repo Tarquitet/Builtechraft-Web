@@ -10,7 +10,7 @@
       "image": "/images/access/launchers/prism.avif",
       "editions": ["java"],
       "platforms": ["pc"],
-      "accountTypes": ["premium", "elyby"],
+      "accountTypes": ["premium"],
       "downloadUrl": "https://prismlauncher.org/"
     },
     {
@@ -50,7 +50,7 @@
       "image": "/images/access/launchers/tlegacy.avif",
       "editions": ["java"],
       "platforms": ["pc"],
-      "accountTypes": ["invalid"],
+      "accountTypes": ["elyby"],
       "downloadUrl": "https://llaun.ch/en"
     },
     {
@@ -98,7 +98,7 @@
       "icon": "⚙️",
       "translationKey": "xmlc",
       "image": "/images/access/launchers/xmlc.avif",
-      "editions": ["java", "bedrock"],
+      "editions": ["java"],
       "platforms": ["pc"],
       "accountTypes": ["premium", "elyby"],
       "downloadUrl": "https://xmcl.app/en/"

@@ -1,12 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ConfigLoader from '../components/ip/ConfigLoader.astro';
-import Hero from '../components/home/HeroO.astro';
+import Hero from '../components/home/hero/Hero.astro';
 import StatsRow from '../components/home/StatsRow.astro';
 import WelcomeSection from '../components/home/WelcomeSection.astro';
 import CategoryCards from '../components/home/CategoryCards.astro';
 import HowToSection from '../components/ip/HowToSection.astro';
-import VisionBanner from '../components/about/VisionBanner.astro';
 import WorldsGrid from '../components/about/WorldsGrid.astro';
 import ModsAndDatapacks from '../components/about/ModsAndDatapacks.astro';
 import Staff from '../components/about/Staff.astro';
@@ -23,8 +22,8 @@ const dict = getDictionary(lang);
 <Layout title={dict.home.page.title} description={dict.home.page.description} lang={lang}>
   <main class="min-h-screen bg-theme-app text-theme-main">
     
-    <Hero description={dict.home.hero.description} />
-    <VisionBanner />
+    <Hero />
+    <StatsRow />
     <WelcomeSection />
     <CategoryCards />
     <WorldsGrid />

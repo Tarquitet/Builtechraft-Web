@@ -1,0 +1,50 @@
+.mod-item:nth-child(odd) { align-self: flex-start; margin-top: 0.5rem; }
+    .mod-item:nth-child(even) { align-self: flex-end; margin-bottom: 0.5rem; }
+    
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* ===== BOTONES DE SCROLL CON ZERO JS (CSS Overflow 5) ===== */
+    .slider {
+        position: relative;
+        scroll-behavior: smooth;
+    }
+
+    .slider::scroll-button(left),
+    .slider::scroll-button(right) {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        z-index: 10;
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border-radius: 0;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-card);
+        color: var(--text-main);
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity .25s, background-color .25s, color .25s;
+    }
+
+    .slider::scroll-button(left)  { content: "←"; left: -0.75rem; }
+    .slider::scroll-button(right) { content: "→"; right: -0.75rem; }
+
+    .slider:hover::scroll-button(left),
+    .slider:hover::scroll-button(right) { opacity: 1; }
+
+    .slider::scroll-button(left):hover,
+    .slider::scroll-button(right):hover {
+        background: var(--text-accent);
+        border-color: var(--text-accent);
+        color: var(--text-on-accent);
+    }
+
+    /* Se deshabilitan solos en los bordes (zero JS) */
+    .slider::scroll-button(left):disabled,
+    .slider::scroll-button(right):disabled {
+        opacity: 0;
+        pointer-events: none;
+    }

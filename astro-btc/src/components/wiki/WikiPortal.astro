@@ -1,6 +1,7 @@
 ---
 import { getDictionary, getLocaleFromPath, type Locale } from '../../lib/i18n';
 import { getWikiCategories, getWikiArticles } from '../../lib/wikiContent';
+import '../../styles/components/wiki/WikiPortal.css';
 
 const locale = getLocaleFromPath(Astro.url.pathname) as Locale;
 const dict = getDictionary(locale);
@@ -61,24 +62,19 @@ const categories = getWikiCategories(locale)
         </div>
 
         {cat.articles.length > 0 ? (
-          <!-- CAMBIO: grid-cols-2 en móvil, sin aspect-square para que sean botones rectangulares bajos -->
           <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
             {cat.articles.map((article: any) => (
               <a 
                 href={article.url}
-                class="group relative flex flex-col items-center justify-center text-center p-2 md:p-4 md:flex md:items-start md:text-left bg-theme-card border border-theme-1 rounded-lg transition-all duration-300 hover:border-btc-orange/50 hover:-translate-y-0.5 h-auto min-h-[80px] md:min-h-0 md:h-auto"
-                style="box-shadow: 3px 3px 0px rgba(0,0,0,0.2);"
+                class="wiki-portal-card group relative flex flex-col items-center justify-center text-center p-2 md:p-4 md:flex md:items-start md:text-left bg-theme-card border border-theme-1 rounded-lg transition-all duration-300 hover:border-btc-orange/50 hover:-translate-y-0.5 h-auto min-h-[80px] md:min-h-0 md:h-auto"
               >
-                <!-- CAMBIO: Emoji más pequeño en móvil, sin margen inferior -->
                 <span class="text-xl md:text-3xl shrink-0 mb-1 md:mb-2">{article.icon ?? '📄'}</span>
                 
                 <div class="flex-1 min-w-0 w-full">
-                  <!-- CAMBIO: Título más pequeño en móvil, sin line-clamp para que crezca según el texto -->
                   <h3 class={`text-[10px] md:text-base font-display font-bold uppercase tracking-wide ${article.color ?? 'text-btc-orange'} group-hover:underline line-clamp-2 md:line-clamp-2`}>
                     {article.title}
                   </h3>
                   
-                  <!-- Descripción OCULTA en móvil, visible solo en desktop -->
                   <p class="hidden md:block text-xs text-theme-muted leading-relaxed line-clamp-2 mt-1">
                     {article.description}
                   </p>

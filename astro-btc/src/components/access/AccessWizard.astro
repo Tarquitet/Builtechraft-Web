@@ -1,4 +1,5 @@
 ---
+import '../../styles/components/access/AccessWizard.css';
 // src/components/access/AccessWizard.astro
 import links from '../../data/links.json';
 import { getDictionary, getLocaleFromPath, localizePath } from '../../lib/i18n';
@@ -10,13 +11,15 @@ const rulesUrl = localizePath(links.pages?.rules || '/rules', locale);
 
 interface WizardStep {
   step: number;
-  type: 'rules' | 'grid' | 'guide';
+  type: 'rules' | 'grid' | 'download' | 'guide';
   translationKey: string;
   label?: string;
   title?: string;
   items?: any[];
   content?: string;
   buttonText?: string;
+  downloadButton?: string;
+  continueButton?: string;
 }
 
 const defaultModules = import.meta.glob('../../data/access/*.json', { eager: true, import: 'default' }) as Record<string, WizardStep>;
@@ -25,7 +28,7 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
   .map((step: WizardStep) => {
     const translation: any = stepTranslations[step.translationKey];
     const items = step.items?.map((item: any) => {
-      const itemTranslation: any = translation.items?.[item.translationKey || item.id] || {};
+    const itemTranslation: any = translation.items?.[item.translationKey] || translation.items?.[item.id] || {};
       const translatedGuideSteps = item.steps?.map((guideStep: any, index: number) => ({
         ...guideStep,
         ...itemTranslation.steps?.[index],
@@ -43,22 +46,15 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
   .sort((a, b) => a.step - b.step);
 ---
 
-<style is:global>
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-</style>
 
-<section id="access-wizard-section" class="py-12 md:py-24 bg-theme-section relative">
+
+
+<section id="access-wizard-section" class="py-12 md:py-24 relative">
   <div class="container mx-auto px-6 max-w-6xl relative z-10">
     
     <div class="mb-8 md:mb-16" id="progress-bar-container"></div>
 
-    <div class="bg-theme-card p-6 md:p-12" style="box-shadow: 8px 8px 0px rgba(0,0,0,0.5);">
+    <div class="access-wizard-panel wizard-glass p-6 md:p-12">
       <div id="wizard-content"></div>
     </div>
   </div>
@@ -95,7 +91,7 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
     // 3. Escuchar el evento por si el ConfigLoader apenas está terminando de cargar
     window.addEventListener('btc:config-loaded', (e) => {
       serverConfig = { ...serverConfig, ...e.detail };
-      if (state.currentStep > 5) {
+      if (state.currentStep === 7) {
         renderGuide();
       }
     });
@@ -112,19 +108,19 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
                 <div class="flex flex-col items-center px-1 md:px-3">
                   <div class="w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center font-display font-bold text-sm md:text-xl transition-all duration-300 ${
                     isActive 
-                      ? 'bg-btc-orange text-white border-2 border-btc-orange' 
-                      : 'bg-transparent text-slate-500 dark:text-white/40 border-2 border-slate-300 dark:border-white/30'
+                      ? 'access-wizard-progress-active border-2'
+                      : 'bg-transparent text-theme-muted border-2 border-theme-1'
                   } ${isCurrent ? 'scale-110 ring-4 ring-btc-orange/30' : ''}">
                     ${step.step}
                   </div>
                   <span class="text-[10px] md:text-sm uppercase font-display font-bold whitespace-nowrap mt-1 md:mt-2 ${
-                    isCurrent ? 'text-btc-orange' : isActive ? 'text-slate-700 dark:text-white/70' : 'text-slate-500 dark:text-white/40'
+                    isActive ? 'text-theme-main' : 'text-theme-muted'
                   } transition-colors duration-300 hidden md:block">${step.label}</span>
                 </div>
-                ${!isLast ? `<div class="w-3 md:w-10 h-0.5 md:h-1 ${
+                ${!isLast ? `<div class="access-wizard-progress-track w-3 md:w-10 h-0.5 md:h-1 ${
                   isActive && wizardSteps[i + 1]?.step <= state.currentStep 
                     ? 'bg-btc-orange' 
-                    : 'bg-slate-300 dark:bg-white/20'
+                    : ''
                 } transition-colors duration-300 rounded"></div>` : ''}
               </div>
             `;
@@ -139,18 +135,18 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
         <div class="text-center max-w-2xl mx-auto">
           <div class="mb-8">
             <h3 class="text-3xl md:text-4xl font-display font-bold text-theme-main uppercase tracking-tight mb-6">${step?.title || ui.rulesTitle}</h3>
-            <p class="text-theme-muted text-lg leading-relaxed mb-8">${step?.content || ui.rulesDescription}</p>
+            <p class="text-theme-main text-lg leading-relaxed mb-8">${step?.content || ui.rulesDescription}</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-              <a href="${rulesUrl}" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-btc-orange text-white font-bold uppercase tracking-wider text-sm hover:bg-btc-orange/90 transition-all" style="box-shadow: 4px 4px 0px rgba(0,0,0,0.5);">
+              <a href="${rulesUrl}" target="_blank" rel="noopener noreferrer" class="access-wizard-rules-link px-8 py-4 font-bold uppercase tracking-wider text-sm transition-all">
                 ${ui.readRules}
               </a>
             </div>
           </div>
           <label class="flex items-center justify-center gap-3 cursor-pointer select-none group mb-6">
             <input type="checkbox" id="accept-rules-checkbox" class="w-5 h-5 accent-btc-orange cursor-pointer rounded" />
-            <span class="text-sm text-theme-muted group-hover:text-theme-main transition-colors">${ui.acceptRules}</span>
+            <span class="text-sm text-theme-main transition-colors">${ui.acceptRules}</span>
           </label>
-          <button id="btn-continue-rules" disabled class="px-10 py-5 bg-btc-orange text-white font-bold uppercase tracking-wider text-lg transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:grayscale" style="box-shadow: 6px 6px 0px rgba(0,0,0,0.5);">
+          <button id="btn-continue-rules" disabled class="access-wizard-continue px-10 py-5 font-bold uppercase tracking-wider text-lg transition-all disabled:cursor-not-allowed">
             ${step?.buttonText || ui.acceptContinue}
           </button>
         </div>
@@ -181,17 +177,17 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
 
       content.innerHTML = `
         <div class="mb-8">
-          ${stepNum > 1 ? `<div class="mb-6"><button class="px-6 py-3 border-2 border-theme-1 text-theme-muted hover:text-btc-orange hover:border-btc-orange transition-all font-bold uppercase tracking-wider text-sm" id="btn-back-mobile">← ${ui.back}</button></div>` : ''}
+          ${stepNum > 1 ? `<div class="mb-6"><button class="px-6 py-3 border-2 border-theme-1 text-theme-main hover:text-theme-main hover:border-btc-orange transition-all font-bold uppercase tracking-wider text-sm" id="btn-back-mobile">← ${ui.back}</button></div>` : ''}
           <h3 class="text-2xl md:text-4xl font-display font-bold text-theme-main uppercase tracking-tight text-center">${currentStepData.title}</h3>
         </div>
         
         <!-- Layout responsive: horizontal en móvil, vertical en desktop -->
         <div class="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           ${filtered.map((item) => `
-            <button class="group grid-item-btn flex md:flex-col items-center md:items-stretch gap-4 md:gap-0 p-4 md:p-0 bg-theme-card border-2 border-theme-1 hover:border-btc-orange transition-all text-left md:text-center" data-id="${item.id}" style="box-shadow: 4px 4px 0px rgba(0,0,0,0.3);">
+            <button class="access-wizard-grid-item group grid-item-btn flex md:flex-col items-center md:items-stretch gap-4 md:gap-0 p-4 md:p-0 bg-theme-card border-2 border-theme-1 hover:border-btc-orange transition-all text-left md:text-center" data-id="${item.id}">
               
               <!-- Imagen: pequeña a la izquierda en móvil, grande arriba en desktop -->
-              <div class="w-16 h-16 md:w-full md:h-32 flex items-center justify-center bg-theme-alternate border border-theme-1 shrink-0 md:mb-0 overflow-hidden" style="box-shadow: 3px 3px 0px rgba(0,0,0,0.3);">
+              <div class="access-wizard-item-visual w-16 h-16 md:w-full md:h-32 flex items-center justify-center bg-theme-alternate border border-theme-1 shrink-0 md:mb-0 overflow-hidden">
                 ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" />` : `<div class="text-2xl md:text-4xl">${item.icon || '📦'}</div>`}
               </div>
               
@@ -240,46 +236,124 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
   
       const displayVersion = state.selected.edition === 'bedrock' ? serverConfig.BedrockVer : serverConfig.JavaMax;
 
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        })[character]);
+      }
+
+      function renderCopyableAddress(value) {
+        const address = escapeHtml(value);
+        const copyLabel = escapeHtml(ui.copyAddress);
+        return `<span class="access-wizard-copy-address"><span>${address}</span><button type="button" class="access-wizard-copy-ip" data-copy-value="${address}">${copyLabel}</button></span>`;
+      }
+
       content.innerHTML = `
-        <div class="mb-12">
-          <div class="mb-8"><button class="px-6 py-3 border-2 border-theme-1 text-theme-muted hover:text-btc-orange hover:border-btc-orange transition-all font-bold uppercase tracking-wider text-sm" id="btn-back-mobile">← ${ui.back}</button></div>
+        <div class="mb-6">
+          <div class="mb-4"><button class="px-6 py-3 border-2 border-theme-1 text-theme-main hover:text-theme-main hover:border-btc-orange transition-all font-bold uppercase tracking-wider text-sm" id="btn-back-mobile">← ${ui.back}</button></div>
           <h3 class="text-2xl md:text-4xl font-display font-bold text-theme-main uppercase tracking-tight text-center">${guideStep.title}</h3>
         </div>
         
-        <div class="max-w-3xl mx-auto mb-12">
+        <div class="max-w-3xl mx-auto mb-6">
           ${guide.steps.map((s, i) => {
             let desc = (s.description || "")
-              .replace(/{javaSmp}/g, serverConfig.JavaSmp)
-              .replace(/{javaCreative}/g, serverConfig.JavaCreative)
-              .replace(/{bedrockSmp}/g, serverConfig.BedrockSmp)
-              .replace(/{bedrockCreative}/g, serverConfig.BedrockCreative)
-              .replace(/{bedrockPort}/g, serverConfig.BedrockPort)
-              .replace(/{ip}/g, state.selected.edition === 'bedrock' ? serverConfig.BedrockSmp : serverConfig.JavaSmp)
-              .replace(/{port}/g, state.selected.edition === 'bedrock' ? serverConfig.BedrockPort : "")
-              .replace(/{version}/g, displayVersion);
+              .replace(/{javaSmp}/g, () => renderCopyableAddress(serverConfig.JavaSmp))
+              .replace(/{javaCreative}/g, () => renderCopyableAddress(serverConfig.JavaCreative))
+              .replace(/{bedrockSmp}/g, () => renderCopyableAddress(serverConfig.BedrockSmp))
+              .replace(/{bedrockCreative}/g, () => renderCopyableAddress(serverConfig.BedrockCreative))
+              .replace(/{bedrockPort}/g, () => escapeHtml(serverConfig.BedrockPort))
+              .replace(/{ip}/g, () => renderCopyableAddress(state.selected.edition === 'bedrock' ? serverConfig.BedrockSmp : serverConfig.JavaSmp))
+              .replace(/{port}/g, () => escapeHtml(state.selected.edition === 'bedrock' ? serverConfig.BedrockPort : ''))
+              .replace(/{version}/g, () => escapeHtml(displayVersion));
             
             return `
-              <div class="mb-12 last:mb-0">
+              <div class="mb-8 last:mb-0">
+                <span class="text-sm font-bold uppercase tracking-widest text-btc-orange block mb-2">${ui.step} ${i + 1}</span>
+                <h4 class="text-xl md:text-2xl font-display font-bold text-theme-main mb-2">${s.title}</h4>
                 ${s.image ? `
-                  <div class="mb-6">
-                    <img src="${s.image}" alt="${s.title}" class="w-full max-w-[90%] mx-auto border border-theme-1" style="box-shadow: 6px 6px 0px rgba(0,0,0,0.4);" />
+                  <div class="mb-3">
+                    <img src="${s.image}" alt="${s.title}" class="access-wizard-step-image mx-auto border border-theme-1" />
                   </div>
                 ` : ''}
-                <span class="text-sm font-bold uppercase tracking-widest text-btc-orange block mb-2">${ui.step} ${i + 1}</span>
-                <h4 class="text-xl md:text-2xl font-display font-bold text-theme-main mb-3">${s.title}</h4>
-                <p class="text-base text-theme-muted leading-relaxed whitespace-pre-line">${desc}</p>
+                <p class="text-base text-theme-main leading-relaxed whitespace-pre-line">${desc}</p>
               </div>
             `;
           }).join('')}
         </div>
         
-        <div class="text-center pt-8">
-          <button id="btn-reset" class="px-8 py-4 border-2 border-theme-1 text-theme-muted hover:text-btc-orange hover:border-btc-orange transition-all font-bold uppercase tracking-wider text-sm">${ui.backToTop}</button>
+        <div class="text-center pt-4">
+          <button id="btn-reset" class="px-8 py-4 border-2 border-theme-1 text-theme-main hover:text-theme-main hover:border-btc-orange transition-all font-bold uppercase tracking-wider text-sm">${ui.backToTop}</button>
         </div>
       `;
 
       document.getElementById('btn-back-mobile')?.addEventListener('click', goBack);
       document.getElementById('btn-reset')?.addEventListener('click', () => { wizard.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      content.querySelectorAll('.access-wizard-copy-ip').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const address = button.dataset.copyValue;
+          if (!address) {
+            console.error('No server address was provided to the copy button.');
+            button.textContent = ui.copyAddressFailed;
+            return;
+          }
+
+          try {
+            await navigator.clipboard.writeText(address);
+            button.textContent = ui.copiedAddress;
+          } catch (error) {
+            console.error('Could not copy the server address:', error);
+            button.textContent = ui.copyAddressFailed;
+          }
+
+          window.setTimeout(() => {
+            if (button.isConnected) button.textContent = ui.copyAddress;
+          }, 1800);
+        });
+      });
+    }
+
+    function renderLauncherDownload() {
+      const step = wizardSteps.find((item) => item.step === 6 && item.type === 'download');
+      const launcherStep = wizardSteps.find((item) => item.step === 5);
+      const launcher = launcherStep?.items?.find((item) => item.id === state.selected.launcher);
+      const hasDownloadUrl = typeof launcher?.downloadUrl === 'string' && launcher.downloadUrl.trim().length > 0;
+
+      if (!step || !launcher) {
+        content.innerHTML = `
+          <div class="text-center max-w-2xl mx-auto">
+            <p class="text-theme-main">${ui.launcherDownloadUnavailable}</p>
+            <button id="btn-continue-download" class="access-wizard-download-continue">${ui.continueToGuide}</button>
+          </div>
+        `;
+      } else {
+        const launcherName = launcher.name || launcher.id;
+        const description = step.content.replace('{launcher}', launcherName);
+        const downloadLabel = step.downloadButton;
+        const downloadAction = hasDownloadUrl
+          ? `<a class="access-wizard-download-link" href="${launcher.downloadUrl}" target="_blank" rel="noopener noreferrer">${downloadLabel}</a>`
+          : `<p class="text-theme-main">${ui.launcherDownloadUnavailable}</p>`;
+
+        content.innerHTML = `
+          <div class="text-center max-w-2xl mx-auto">
+            <div class="mb-4 text-left">
+              <button class="px-6 py-3 border-2 border-theme-1 text-theme-main hover:text-theme-main hover:border-btc-orange transition-all font-bold uppercase tracking-wider text-sm" id="btn-back-mobile">← ${ui.back}</button>
+            </div>
+            <h3 class="text-2xl md:text-4xl font-display font-bold text-theme-main uppercase tracking-tight">${step.title}</h3>
+            <p class="mt-4 text-lg text-theme-main leading-relaxed">${description}</p>
+            <div class="access-wizard-download-actions">
+              ${downloadAction}
+              <button id="btn-continue-download" class="access-wizard-download-continue">${step.continueButton}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('btn-back-mobile')?.addEventListener('click', goBack);
+      document.getElementById('btn-continue-download')?.addEventListener('click', () => goToStep(7));
     }
 
     function goNext() {
@@ -343,6 +417,7 @@ const wizardSteps: WizardStep[] = Object.values(defaultModules)
       updateProgress();
       
       if (stepNum === 1) renderRules();
+      else if (stepNum === 6) renderLauncherDownload();
       else if (stepNum <= 5) renderGrid(stepNum);
       else renderGuide();
     }

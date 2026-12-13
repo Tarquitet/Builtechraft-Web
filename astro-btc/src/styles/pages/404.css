@@ -1,0 +1,5 @@
+@keyframes fox-float {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-14px) rotate(3deg); }
+        }
+        .fox-float { animation: fox-float 3.2s ease-in-out infinite; }

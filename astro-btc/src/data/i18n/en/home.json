@@ -13,7 +13,12 @@
   },
   "hero": {
     "scrollDown": "Scroll down",
-    "description": "Bringing together the essence of Minecraft and thoughtful enhancements that unite artistic creativity and ingenuity."
+    "description": "Bringing together the essence of Minecraft and thoughtful enhancements that unite artistic creativity and ingenuity.",
+    "buttons": {
+      "discord": "Discord",
+      "explore": "Discover the server",
+      "play": "Play"
+    }
   },
   "welcome": {
     "title": "What is",
@@ -42,7 +47,7 @@
     "description": "Discover the main sections and find information about the server, its worlds, mods, datapacks, team, and roadmap.",
     "cards": {
       "worlds": {
-        "title": "Our worlds",
+        "title": "Maps",
         "desc": "Explore our survival and creative maps in real time."
       },
       "join": {
@@ -143,7 +148,9 @@
     "years": "Years",
     "since": "Since 2020",
     "mods": "Mods and datapacks",
-    "currentVersion": "Current version"
+    "currentVersion": "Current version",
+    "geyser": "Cross-play",
+    "viaVersion": "Multi-version compatibility"
   },
   "mods": {
     "loading": "Syncing the database...",

@@ -1,0 +1,12 @@
+.nav-link[data-nav-color] {
+    color: var(--nav-color);
+}
+
+.nav-link[data-nav-color].active,
+.nav-link[data-nav-color].active-parent {
+    color: var(--nav-color);
+}
+
+.nav-link[data-nav-color] .nav-line {
+    background-color: var(--nav-color);
+}

@@ -2,12 +2,13 @@
 // src/components/home/WelcomeSection.astro
 import welcomeCards from '../../data/welcomeCards.json';
 import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
+import '../../styles/components/home/WelcomeSection.css';
 
 const dict = getDictionary(getLocaleFromPath(Astro.url.pathname));
 const welcomeTranslations = dict.home.welcome.cards as any;
 ---
 
-<section class="py-12 md:py-16 lg:py-24 bg-theme-section">
+<section id="vision" class="py-12 md:py-16 lg:py-24 bg-theme-section">
     <div class="container mx-auto px-6 max-w-6xl">
         
         <div class="max-w-3xl mb-10 md:mb-16">
@@ -24,7 +25,7 @@ const welcomeTranslations = dict.home.welcome.cards as any;
             {welcomeCards.map((card, index) => {
                 const copy = welcomeTranslations[card.translationKey];
                 return (
-                <article class="welcome-card border border-theme-1 bg-theme-card p-4 md:p-6 transition-all" style="box-shadow: 4px 4px 0px rgba(0,0,0,0.3);">
+                <article class="welcome-card border border-theme-1 bg-theme-card p-4 md:p-6 transition-all">
                     
                     <!-- Encabezado clickeable (solo en móvil) -->
                     <button 

@@ -1,0 +1,28 @@
+---
+// src/components/home/hero/Hero.astro
+import HeroActions from './HeroActions.astro';
+import type { HeroActionData } from './types';
+import links from '../../../data/links.json';
+import { getDictionary, getLocaleFromPath, localizePath } from '../../../lib/i18n';
+import '../../../styles/components/home/hero/Hero.css';
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const h = dict.home.hero;
+const actions: HeroActionData[] = [
+    { label: h.buttons.discord, href: links.social.discord, variant: 'secondary', icon: 'discord', external: true },
+    { label: h.buttons.explore, href: localizePath(links.pages.about, locale), variant: 'secondary' },
+    { label: h.buttons.play, href: localizePath(links.pages.ingreso, locale), variant: 'primary' },
+];
+---
+
+<section id="inicio" class="hero-section">
+    <div class="hero-bg-image" style={{ '--hero-background': `url('${links.assets.heroBackground}')` }}></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <img src={links.assets.logoText} alt="" class="hero-logo" />
+        <p class="hero-description">{h.description}</p>
+        <HeroActions actions={actions} />
+    </div>
+</section>

@@ -1,81 +1,132 @@
 ---
-// src/components/home/StatsRow.astro
+import statsConfig from '../../data/statsRow.json';
 import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
+import '../../styles/components/home/StatsRow.css';
+
+type StatDefinition = {
+    id: string;
+    source: string;
+    labelKey: string;
+    initialValue?: string;
+    startDate?: string;
+    detectionKey?: string;
+};
 
 const dict = getDictionary(getLocaleFromPath(Astro.url.pathname));
+const stats: StatDefinition[] = statsConfig;
 ---
 
-<section class="py-12 bg-theme-app border-y border-theme relative z-10" data-years-label={dict.home.stats.years}>
-    <div class="container mx-auto px-6 max-w-5xl">
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center divide-x divide-transparent md:divide-[var(--border-subtle)]">
-            
-            <div class="flex flex-col items-center">
-                <span id="stat-years" class="block text-4xl font-display font-bold text-btc-orange mb-2">?? {dict.home.stats.years}</span>
-                <span class="text-xs font-bold text-theme-muted uppercase tracking-widest">{dict.home.stats.since}</span>
-            </div>
-
-            <div class="flex flex-col items-center">
-                <span id="stat-mods" class="block text-4xl font-display font-bold text-btc-yellow mb-2">??</span>
-                <span class="text-xs font-bold text-theme-muted uppercase tracking-widest">{dict.home.stats.mods}</span>
-            </div>
-
-            <div class="flex flex-col items-center">
-                <span id="stat-version" class="block text-4xl font-display font-bold text-btc-orange mb-2">???</span>
-                <span class="text-xs font-bold text-theme-muted uppercase tracking-widest">{dict.home.stats.currentVersion}</span>
-            </div>
-
+<section class="stats-row" data-stats-row data-years-label={dict.home.stats.years}>
+    <div class="stats-row-container">
+        <div class="stats-row-grid">
+            {stats.map((stat) => (
+                <article
+                    class="stats-card"
+                    data-stat-id={stat.id}
+                    data-stat-source={stat.source}
+                    data-stat-detection={stat.detectionKey}
+                    data-start-date={stat.startDate}
+                    hidden={Boolean(stat.detectionKey)}
+                >
+                    <span class="stats-value">{stat.initialValue ?? ''}</span>
+                    <span class="stats-label">{dict.home.stats[stat.labelKey]}</span>
+                </article>
+            ))}
         </div>
     </div>
 </section>
 
 <script>
     import { getModsAndDatapacks } from '../../utils/sheetsClient.js';
-    const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
-    const yearsLabel = document.querySelector<HTMLElement>('[data-years-label]')?.dataset.yearsLabel || '';
 
-    // 1. CÁLCULO AUTOMÁTICO DE AÑOS DESDE EL 22 DE ENERO DE 2020
-    const officialDate = new Date('2020-01-22');
-    const now = new Date();
-    
-    let diffYears = now.getFullYear() - officialDate.getFullYear();
-    const monthDiff = now.getMonth() - officialDate.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < officialDate.getDate())) {
-        diffYears--;
+    type RuntimeConfig = {
+        JavaMax?: string;
+        isBedrock?: boolean;
+        isMultiVersion?: boolean;
+    };
+
+    function getStatsRow() {
+        return document.querySelector<HTMLElement>('[data-stats-row]');
     }
 
-    const yearsEl = document.getElementById('stat-years');
-    if (yearsEl) {
-        yearsEl.innerText = `${diffYears} ${yearsLabel}`;
+    function updateYears() {
+        const row = getStatsRow();
+        const card = row?.querySelector<HTMLElement>('[data-stat-source="years"]');
+        const value = card?.querySelector<HTMLElement>('.stats-value');
+        const startDate = card?.dataset.startDate;
+        const yearsLabel = row?.dataset.yearsLabel;
+
+        if (!value || !startDate || !yearsLabel) return;
+
+        const officialDate = new Date(`${startDate}T00:00:00`);
+        const now = new Date();
+        let years = now.getFullYear() - officialDate.getFullYear();
+        const monthDifference = now.getMonth() - officialDate.getMonth();
+
+        if (monthDifference < 0 || (monthDifference === 0 && now.getDate() < officialDate.getDate())) {
+            years--;
+        }
+
+        value.textContent = `${years} ${yearsLabel}`;
     }
 
-    // 2. FETCH DIRECTO Y SEGURO DE MODS Y DATAPACKS
+    function updateOddCardLayout() {
+        const row = getStatsRow();
+        if (!row) return;
+
+        const visibleCards = Array.from(row.querySelectorAll<HTMLElement>('.stats-card'))
+            .filter((card) => !card.hidden);
+        visibleCards.forEach((card) => card.classList.remove('stats-card--last-odd'));
+
+        if (visibleCards.length % 2 === 1) {
+            visibleCards[visibleCards.length - 1].classList.add('stats-card--last-odd');
+        }
+    }
+
     async function loadStatsCounts() {
+        const value = getStatsRow()?.querySelector<HTMLElement>('[data-stat-source="mods"] .stats-value');
+        if (!value) return;
+
         try {
+            const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
             const { mods, datapacks } = await getModsAndDatapacks(locale);
-            
-            const modsEl = document.getElementById('stat-mods');
-            if (modsEl && mods && datapacks) {
-                const total = mods.length + datapacks.length;
-                modsEl.innerText = `${total}`;
-            }
-        } catch (e) {
-            console.warn("No se pudieron cargar los contadores en StatsRow:", e);
-            // Fallback por si falla la red
-            const modsEl = document.getElementById('stat-mods');
-            if (modsEl) modsEl.innerText = "...";
+            value.textContent = `${mods.length + datapacks.length}`;
+        } catch (error) {
+            console.warn('No se pudieron cargar los contadores en StatsRow:', error);
+            value.textContent = '...';
         }
     }
 
-    // 3. ESCUCHA TAMBIÉN DEL EVENTO GLOBAL DEL CONFIGLOADER (Para versión y otros datos)
-    window.addEventListener('btc:config-loaded', (e: any) => {
-        const data = e.detail;
-        const versionEl = document.getElementById('stat-version');
-        if (versionEl && data.JavaMax) {
-            versionEl.innerText = data.JavaMax.replace('.x', '');
-        }
-    });
+    function updateRuntimeStats(data: RuntimeConfig) {
+        const row = getStatsRow();
+        if (!row) return;
 
-    // Ejecutar al cargar la página y en transiciones de ViewTransitions de Astro
+        const version = row.querySelector<HTMLElement>('[data-stat-source="version"] .stats-value');
+        if (version && data.JavaMax) {
+            version.textContent = data.JavaMax.replace('.x', '');
+        }
+
+        row.querySelectorAll<HTMLElement>('[data-stat-detection]').forEach((card) => {
+            const detectionKey = card.dataset.statDetection;
+            const detected = detectionKey === 'isBedrock'
+                ? data.isBedrock === true
+                : detectionKey === 'isMultiVersion'
+                    ? data.isMultiVersion === true
+                    : false;
+
+            card.hidden = !detected;
+        });
+        updateOddCardLayout();
+    }
+
+    updateYears();
+    updateOddCardLayout();
     loadStatsCounts();
+    document.addEventListener('astro:page-load', updateYears);
+    document.addEventListener('astro:page-load', updateOddCardLayout);
     document.addEventListener('astro:page-load', loadStatsCounts);
+
+    window.addEventListener('btc:config-loaded', (event) => {
+        updateRuntimeStats((event as CustomEvent<RuntimeConfig>).detail);
+    });
 </script>

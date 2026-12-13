@@ -1,0 +1,42 @@
+.howto-section {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding-bottom: 0;
+    isolation: isolate;
+    background-color: var(--bg-app);
+}
+
+.howto-section-background,
+.howto-section-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.howto-section-background {
+    z-index: -2;
+    background-image: var(--howto-section-background);
+    background-position: center;
+    background-size: cover;
+}
+
+.howto-section-overlay {
+    z-index: -1;
+    background: color-mix(in srgb, var(--bg-app) 82%, transparent);
+    pointer-events: none;
+}
+
+.howto-section-content {
+    position: relative;
+    z-index: 1;
+}
+
+.howto-section .howto-hero {
+    padding-block: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .howto-section .howto-hero {
+        padding-block: 4rem;
+    }
+}

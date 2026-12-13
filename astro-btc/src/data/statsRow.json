@@ -1,0 +1,35 @@
+[
+  {
+    "id": "years",
+    "source": "years",
+    "labelKey": "since",
+    "initialValue": "??",
+    "startDate": "2020-01-22"
+  },
+  {
+    "id": "mods",
+    "source": "mods",
+    "labelKey": "mods",
+    "initialValue": "??"
+  },
+  {
+    "id": "version",
+    "source": "version",
+    "labelKey": "currentVersion",
+    "initialValue": "???"
+  },
+  {
+    "id": "geyser",
+    "source": "plugin",
+    "labelKey": "geyser",
+    "initialValue": "GeyserMC",
+    "detectionKey": "isBedrock"
+  },
+  {
+    "id": "viaVersion",
+    "source": "plugin",
+    "labelKey": "viaVersion",
+    "initialValue": "ViaVersion",
+    "detectionKey": "isMultiVersion"
+  }
+]
