@@ -2,6 +2,7 @@
 // src/components/about/WorldsGrid.astro
 import worldsCards from '../../data/worldsCards.json';
 import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
+import '../../styles/components/about/WorldsGrid.css';
 
 const dict = getDictionary(getLocaleFromPath(Astro.url.pathname));
 const getLocalizedCard = (translations: any, key: string) => translations[key];
@@ -21,27 +22,31 @@ const getLocalizedCard = (translations: any, key: string) => translations[key];
         {worldsCards.map((card: any) => {
             const copy = getLocalizedCard(dict.home.worlds.cards, card.translationKey) || card;
             return (
-            <div class={`relative group overflow-hidden h-[300px] md:h-[450px] lg:h-[600px] flex flex-col justify-end p-6 md:p-10 ${card.wrapperClass}`}>
+            <div class={`worlds-grid-card relative group overflow-hidden h-[300px] md:h-[420px] lg:h-[460px] flex flex-col justify-end p-6 md:p-10 ${card.wrapperClass}`}>
                 
-                <div class="absolute inset-0 bg-cover bg-center transform-gpu" style={`background-image: url('${card.bgImage}')`}></div>
+                <div class="world-card-background absolute inset-0 bg-cover bg-center transform-gpu" style={`--world-background: url('${card.bgImage}')`}></div>
                 
-                <div class="absolute inset-0 bg-theme-app opacity-85 transform-gpu"></div>
+                <div class="world-card-overlay absolute inset-0 transform-gpu"></div>
                 
                 <div class="relative z-10 max-w-xl transform-gpu">
                     <!-- TAG ELIMINADO -->
-                    
-                    <h3 class="text-3xl md:text-4xl font-display font-bold text-theme-main uppercase mb-3 md:mb-4">
-                        {copy.title}
-                    </h3>
-                    <p class="text-sm md:text-base text-theme-muted leading-relaxed mb-6 md:mb-8">
-                        {copy.desc}
-                    </p>
+                    <div class="world-card-copy">
+                        <h3 class="text-3xl md:text-4xl font-display font-bold text-theme-main uppercase mb-3 md:mb-4">
+                            {copy.title}
+                        </h3>
+                        <p class="world-card-description text-sm md:text-base leading-relaxed">
+                            {copy.desc}
+                        </p>
+                    </div>
                     <a href={card.link}
                         data-target={card.dataTarget || undefined}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class={`btn-retro inline-flex items-center gap-2 font-bold text-xs uppercase tracking-widest ${card.btnClass}`}>
+                        class={`world-map-button inline-flex items-center gap-2 px-5 py-2.5 font-display font-bold text-[11px] uppercase tracking-widest text-white border-2 border-transparent transition-all duration-300 hover:-translate-y-0.5 ${card.btnClass}`}>
                         {dict.home.worlds.mapButton}
+                        <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7" />
+                        </svg>
                     </a>
                 </div>
             </div>

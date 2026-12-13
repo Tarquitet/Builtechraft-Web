@@ -1,13 +1,12 @@
 ---
+import '../../styles/components/about/Roadmap.css';
 import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 const dict = getDictionary(locale);
 ---
-<style>
-    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .hide-scrollbar::-webkit-scrollbar { display: none; }
-</style>
+
+
 
 <div id="roadmap-component" class="hidden flex-col mt-4 relative z-20 pb-16">
     <div id="roadmap-filters" class="flex flex-wrap gap-2 mb-8 pb-6"></div>
@@ -49,7 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 2. Renderizar tarjetas usando el texto EXACTO del JSON. Sin traducciones, sin emojis.
         container.innerHTML = data.map((item) => {
             return `
-                <div class="roadmap-card snap-center shrink-0 w-[85vw] md:w-[calc(33.333%-1rem)] bg-theme-card border border-theme-1 p-6 flex flex-col group hover:border-btc-orange/30" style="box-shadow: 6px 6px 0px rgba(0,0,0,0.3);" data-status="${item.Estado}">
+                <div class="roadmap-card snap-center shrink-0 w-[85vw] md:w-[calc(33.333%-1rem)] bg-theme-card border border-theme-1 p-6 flex flex-col group hover:border-btc-orange/30" data-status="${item.Estado}">
                     <h3 class="px-1 font-bold text-theme-main text-xl mb-3 leading-tight">${item.Titulo}</h3>
                     <p class="px-1 text-theme-muted text-sm leading-relaxed flex-grow">${item.Descripcion}</p>
                 </div>

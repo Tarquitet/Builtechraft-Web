@@ -1,0 +1,15 @@
+---
+import HeroAction from './HeroAction.astro';
+import type { HeroActionData } from './types';
+import '../../../styles/components/home/hero/HeroActions.css';
+
+interface Props {
+    actions: HeroActionData[];
+}
+
+const { actions } = Astro.props;
+---
+
+<div class="hero-actions">
+    {actions.map((action) => <HeroAction {...action} />)}
+</div>

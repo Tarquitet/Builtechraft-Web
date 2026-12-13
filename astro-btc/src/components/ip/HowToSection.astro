@@ -4,10 +4,19 @@ import HowToHero from './HowToHero.astro';
 import HowToRequirements from './HowToRequirements.astro';
 import DiscordBanner from '../discord/DiscordBanner.astro';
 import AccessWizard from '../access/AccessWizard.astro';
+import links from '../../data/links.json';
+import '../../styles/components/ip/HowToSection.css';
 ---
 
-<section id="ingreso" class="pb-0 min-h-screen bg-theme-app">
-    <!-- 1. Banner principal con el botón al asistente -->
-    <HowToHero />
-    <AccessWizard client:load />
+<section id="ingreso" class="howto-section">
+    <div
+        class="howto-section-background"
+        style={`--howto-section-background: url("${links.assets.howtoBackground}")`}
+        aria-hidden="true"
+    ></div>
+    <div class="howto-section-overlay" aria-hidden="true"></div>
+    <div class="howto-section-content">
+        <HowToHero />
+        <AccessWizard client:load />
+    </div>
 </section>

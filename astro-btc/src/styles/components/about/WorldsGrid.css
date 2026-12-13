@@ -1,0 +1,54 @@
+.world-card-background {
+    background-image: var(--world-background);
+    transition: transform 700ms ease;
+}
+
+.worlds-grid-card:hover .world-card-background {
+    transform: scale(1.05) translateZ(0);
+}
+
+.world-card-overlay {
+    background: linear-gradient(
+        to top,
+        var(--bg-app) 0%,
+        color-mix(in srgb, var(--bg-app) 82%, transparent) 50%,
+        color-mix(in srgb, var(--bg-app) 24%, transparent) 100%
+    );
+}
+
+.world-card-copy {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-inline-start: 3px solid var(--text-accent);
+    background-color: color-mix(in srgb, var(--bg-app) 92%, transparent);
+    backdrop-filter: blur(4px);
+}
+
+.world-card-description {
+    color: var(--text-main);
+}
+
+.world-map-button {
+    box-shadow: 4px 4px 0 rgb(0 0 0 / 0.4);
+}
+
+.worlds-grid-card .world-map-button.bg-btc-orange {
+    color: var(--text-on-accent);
+}
+
+.worlds-grid-card .world-map-button:hover {
+    border-color: var(--text-accent);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: 6px 6px 0 rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .world-card-background {
+        transition: none;
+    }
+
+    .worlds-grid-card:hover .world-card-background {
+        transform: none;
+    }
+}

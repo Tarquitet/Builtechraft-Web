@@ -1,12 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-btc-orange: #ea580c;
-  --color-btc-yellow: #f59e0b;
   --color-btc-coffee: #5c1d0c;
 
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Rajdhani', sans-serif;
+}
+
+@theme inline {
+  --color-btc-orange: var(--text-accent);
+  --color-btc-yellow: var(--text-highlight);
 }
 
 /* --- TEMA OSCURO (Sin negro puro, adiós fatiga visual) --- */
@@ -19,11 +22,12 @@
 
   --text-main: #f0f0f0; /* Blanco suave */
   --text-muted: #888888; /* Gris medio */
-  --text-accent: #ea580c; /* Naranja BTC */
+  --text-accent: #fb923c;
+  --text-on-accent: #111111;
   --text-highlight: #f59e0b;
 
   --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-accent: rgba(234, 88, 12, 0.4);
+  --border-accent: color-mix(in srgb, var(--text-accent) 40%, transparent);
 
   --shadow-soft: 0 25px 60px rgba(0, 0, 0, 0.7);
   --img-overlay: rgba(234, 88, 12, 0.12);
@@ -41,11 +45,12 @@ html[data-theme='dark'] {
 
   --text-main: #e8e6e3; /* Blanco hueso */
   --text-muted: #9ca3af; /* Gris medio */
-  --text-accent: #ea580c; /* Naranja BTC */
-  --text-highlight: #f59e0b;
+  --text-accent: #fb923c;
+  --text-on-accent: #111111;
+  --text-highlight: #fbbf24;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-accent: rgba(234, 88, 12, 0.35);
+  --border-accent: color-mix(in srgb, var(--text-accent) 35%, transparent);
 
   --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.5);
   --img-overlay: rgba(10, 18, 32, 0.6);
@@ -62,22 +67,30 @@ html[data-theme='light'] {
   --bg-card-hover: #f8fbff; /* Blanco con tinte azul al pasar el mouse */
 
   --text-main: #1e293b; /* Slate 800 (azul oscuro, mucho mejor que negro) */
-  --text-muted: #64748b; /* Slate 500 (gris azulado para texto secundario) */
+  --text-muted: #475569;
 
-  /* OPCIÓN A: Mantener tu marca Naranja sobre el fondo azul (Recomendado, contraste excelente) */
-  --text-accent: #ea580c;
-  --text-highlight: #f59e0b;
-
-  /* OPCIÓN B: Si quieres que el tema claro sea 100% azul estilo ModernBeta, descomenta la línea de abajo y comenta la de arriba: */
-  /* --text-accent: #2563eb;  /* Azul Royal ModernBeta */
+  --text-accent: #a83b0b;
+  --text-on-accent: #ffffff;
+  --text-highlight: #92400e;
 
   --border-subtle: rgba(30, 41, 59, 0.1);
-  --border-accent: rgba(234, 88, 12, 0.25); /* O rgba(37, 99, 235, 0.3) si usas la Opción B */
+  --border-accent: color-mix(in srgb, var(--text-accent) 25%, transparent);
 
   --shadow-soft: 0 10px 30px rgba(30, 41, 59, 0.08);
   --img-overlay: rgba(30, 41, 59, 0.05);
 
   color-scheme: light;
+}
+
+.bg-btc-orange {
+  background-color: var(--text-accent);
+  color: var(--text-on-accent);
+}
+
+.hover\:bg-btc-orange:hover,
+.hover\:bg-btc-orange\/90:hover {
+  background-color: var(--text-accent);
+  color: var(--text-on-accent);
 }
 
 /* --- ESTILOS BASE --- */
@@ -195,13 +208,13 @@ body {
   border-radius: 20px;
 }
 ::selection {
-  background-color: var(--color-btc-orange);
-  color: #ffffff;
+  background-color: var(--text-accent);
+  color: var(--text-on-accent);
   text-shadow: none;
 }
 ::-moz-selection {
-  background-color: var(--color-btc-orange);
-  color: #ffffff;
+  background-color: var(--text-accent);
+  color: var(--text-on-accent);
 }
 
 @layer utilities {
@@ -343,7 +356,8 @@ body {
     color: var(--text-main);
   }
   .steps-tab-active {
-    @apply px-6 py-3 bg-btc-orange text-white text-xs font-bold uppercase tracking-widest  transition-all shadow-[0_0_15px_rgba(234,88,12,0.3)];
+    @apply px-6 py-3 bg-btc-orange text-xs font-bold uppercase tracking-widest  transition-all shadow-[0_0_15px_rgba(234,88,12,0.3)];
+    color: var(--text-on-accent);
   }
   .steps-tab-inactive {
     @apply border text-xs font-bold uppercase tracking-widest  transition-all;
@@ -364,9 +378,12 @@ body {
     color: var(--text-muted);
   }
   .btn-copy-ip {
-    @apply shrink-0 bg-white/10 hover:bg-btc-orange hover:text-white px-8 py-4  font-bold uppercase text-xs tracking-widest transition-all w-full md:w-auto border;
+    @apply shrink-0 bg-white/10 hover:bg-btc-orange px-8 py-4  font-bold uppercase text-xs tracking-widest transition-all w-full md:w-auto border;
     color: var(--text-main);
     border-color: var(--border-subtle);
+  }
+  .btn-copy-ip:hover {
+    color: var(--text-on-accent);
   }
   .btn-copy-ip-bedrock {
     @apply shrink-0 bg-white/10 hover:bg-blue-600 hover:text-white px-6 py-3  font-bold uppercase text-xs tracking-widest transition-all w-full md:w-auto border;
@@ -505,27 +522,6 @@ body {
     @apply flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-6 pt-2;
   }
 
-  /* 7. HERO SECTION */
-  .hero-section {
-    @apply w-full min-h-[85vh] flex flex-col justify-center items-center relative pt-32 pb-16 overflow-hidden;
-    background-color: var(--bg-app);
-  }
-  .hero-bg-image {
-    @apply absolute inset-0 z-0 bg-cover bg-center opacity-30;
-  }
-  .hero-overlay {
-    @apply absolute inset-0 z-1;
-  }
-  .hero-content {
-    @apply relative z-10 flex flex-col items-center px-6 max-w-4xl text-center mt-6;
-  }
-  .hero-logo {
-    @apply w-full max-w-lg mb-6 drop-shadow-2xl hover:scale-105 transition-transform duration-500;
-  }
-  .hero-description {
-    @apply text-lg md:text-xl leading-relaxed mb-10 max-w-2xl font-medium;
-    color: var(--text-muted);
-  }
   /* === NEO-BRUTALISTA / RETRO COMPONENTS === */
   /* 1. BOTONES RETRO */
   .btn-retro {
@@ -680,7 +676,7 @@ body {
 }
 .world-tab.is-active {
   background: var(--text-accent);
-  color: #fff;
+  color: var(--text-on-accent);
   box-shadow: inset 0 0 0 0 transparent;
 }
 .world-tab:focus-visible {
@@ -725,7 +721,7 @@ body {
 
 .btn-play-rect:hover {
   background-color: var(--text-accent);
-  color: #ffffff;
+  color: var(--text-on-accent);
   border-color: var(--text-accent);
 }
 
@@ -754,6 +750,6 @@ body {
 
 .btn-play-rect-mobile:hover {
   background-color: var(--text-accent);
-  color: #ffffff;
+  color: var(--text-on-accent);
   border-color: var(--text-accent);
 }

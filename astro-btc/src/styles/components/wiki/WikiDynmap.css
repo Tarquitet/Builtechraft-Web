@@ -1,0 +1,16 @@
+.wiki-dynmap { margin: 0 0 1.75rem; }
+  .wiki-dynmap iframe {
+    width: 100%;
+    height: var(--map-height, 480px);
+    display: block;
+    border: 1px solid var(--border-subtle);
+    background: #000;
+  }
+  .wiki-dynmap figcaption {
+    margin-top: .5rem;
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }

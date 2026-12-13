@@ -1,4 +1,5 @@
 ---
+import '../../styles/components/wiki/WikiCommand.css';
 // src/components/wiki/WikiCommand.astro
 import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
 
@@ -29,45 +30,3 @@ const { command, description = '' } = Astro.props as { command: string; descript
     });
   });
 </script>
-
-<style>
-  .wiki-command {
-    position: relative;
-    margin: 0 0 1.5rem;
-    border: 1px solid var(--border-subtle);
-    background: #0b0f14;
-  }
-  .wc-cmd {
-    display: block;
-    padding: .9rem 6.5rem .9rem 1.1rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: .9rem;
-    color: #7ee787;
-    white-space: pre-wrap;
-    word-break: break-all;
-  }
-  .wc-copy {
-    position: absolute;
-    top: .6rem;
-    right: .6rem;
-    padding: .35rem .8rem;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-card);
-    color: var(--text-muted);
-    font-size: .65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .1em;
-    cursor: pointer;
-    transition: color .2s, border-color .2s;
-  }
-  .wc-copy:hover { color: var(--text-accent); border-color: var(--text-accent); }
-  .wc-copy.wc-done { color: #34d399; border-color: #34d399; }
-  .wc-desc {
-    margin: 0;
-    padding: .6rem 1.1rem;
-    border-top: 1px solid var(--border-subtle);
-    color: var(--text-muted);
-    font-size: .85rem;
-  }
-</style>

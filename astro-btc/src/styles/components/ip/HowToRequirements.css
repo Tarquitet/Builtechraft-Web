@@ -1,0 +1,7 @@
+.bedrock-req-container {
+    display: none !important;
+}
+
+.bedrock-req-container.is-visible {
+    display: flex !important;
+}

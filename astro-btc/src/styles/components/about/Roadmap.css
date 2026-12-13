@@ -1,0 +1,5 @@
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+.roadmap-card {
+    box-shadow: 6px 6px 0 rgb(0 0 0 / 0.3);
+}

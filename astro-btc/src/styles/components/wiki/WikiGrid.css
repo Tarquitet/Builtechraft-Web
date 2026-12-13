@@ -1,0 +1,12 @@
+.wiki-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+    align-items: start;
+  }
+  .wg-2 { grid-template-columns: repeat(2, 1fr); }
+  .wg-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 768px) {
+    .wiki-grid { grid-template-columns: 1fr; }
+  }
+  .wiki-grid > * { margin-bottom: 0; }

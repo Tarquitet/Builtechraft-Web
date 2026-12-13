@@ -1,4 +1,5 @@
 ---
+import '../../styles/components/about/ModsAndDatapacks.css';
 // src/components/wiki/ModsAndDatapacks.astro
 import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
 
@@ -6,58 +7,8 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const dict = getDictionary(locale);
 ---
 
-<style>
-    .mod-item:nth-child(odd) { align-self: flex-start; margin-top: 0.5rem; }
-    .mod-item:nth-child(even) { align-self: flex-end; margin-bottom: 0.5rem; }
-    
-    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .hide-scrollbar::-webkit-scrollbar { display: none; }
 
-    /* ===== BOTONES DE SCROLL CON ZERO JS (CSS Overflow 5) ===== */
-    .slider {
-        position: relative;
-        scroll-behavior: smooth;
-    }
 
-    .slider::scroll-button(left),
-    .slider::scroll-button(right) {
-        position: absolute;
-        top: 50%;
-        translate: 0 -50%;
-        z-index: 10;
-        display: grid;
-        place-items: center;
-        inline-size: 2.75rem;
-        block-size: 2.75rem;
-        border-radius: 0;
-        border: 1px solid var(--border-subtle);
-        background: var(--bg-card);
-        color: var(--text-main);
-        cursor: pointer;
-        opacity: 0;
-        transition: opacity .25s, background-color .25s, color .25s;
-    }
-
-    .slider::scroll-button(left)  { content: "←"; left: -0.75rem; }
-    .slider::scroll-button(right) { content: "→"; right: -0.75rem; }
-
-    .slider:hover::scroll-button(left),
-    .slider:hover::scroll-button(right) { opacity: 1; }
-
-    .slider::scroll-button(left):hover,
-    .slider::scroll-button(right):hover {
-        background: #ea580c;
-        border-color: #ea580c;
-        color: #fff;
-    }
-
-    /* Se deshabilitan solos en los bordes (zero JS) */
-    .slider::scroll-button(left):disabled,
-    .slider::scroll-button(right):disabled {
-        opacity: 0;
-        pointer-events: none;
-    }
-</style>
 
 <!-- ID AGREGADO AQUÍ -->
 <div id="lista-mods" class="py-8" data-locale={locale} data-read-more={dict.home.mods.readMore} data-view-link={dict.home.mods.viewLink} data-network-error={dict.home.mods.networkError}>

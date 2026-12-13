@@ -7,6 +7,11 @@
     "acceptContinue": "Acepto y continuar",
     "back": "Atrás",
     "guideMissing": "No se encontró la guía.",
+    "launcherDownloadUnavailable": "No se encontró el launcher seleccionado o falta su enlace de descarga.",
+    "continueToGuide": "Continuar a la guía de conexión",
+    "copyAddress": "Copiar",
+    "copiedAddress": "Copiado",
+    "copyAddressFailed": "No se pudo copiar",
     "step": "Paso",
     "backToTop": "Volver arriba"
   },
@@ -112,6 +117,13 @@
           "name": "Horizon Elyby"
         }
       }
+    },
+    "download": {
+      "label": "Descarga",
+      "title": "¿Vas a descargar el launcher?",
+      "content": "Seleccionaste {launcher}. Descárgalo ahora o continúa directamente a la guía de conexión.",
+      "downloadButton": "Descargar launcher",
+      "continueButton": "Continuar a la guía"
     },
     "guide": {
       "label": "Guía",
