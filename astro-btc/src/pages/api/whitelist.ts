@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 
-// OBLIGATORIO: sin esto Astro lo prerenderiza como HTML y no sirve el POST
 export const prerender = false;
 
 const json = (obj: unknown, status = 200) =>
@@ -10,9 +9,10 @@ const json = (obj: unknown, status = 200) =>
   });
 
 export const POST: APIRoute = async ({ request, locals }) => {
+  // En Cloudflare Pages, las variables vienen en locals.runtime.env
   const env = (locals as any)?.runtime?.env ?? {};
-  const WEBHOOK_SECRET = env.WEBHOOK_SECRET;
-  const GAS_URL = env.GAS_URL;
+  const WEBHOOK_SECRET = env.WEBHOOK_SECRET || import.meta.env.WEBHOOK_SECRET;
+  const GAS_URL = env.GAS_URL || import.meta.env.GAS_URL;
 
   if (!WEBHOOK_SECRET || !GAS_URL) {
     return json({ ok: false, message: 'Server misconfigured' }, 500);
