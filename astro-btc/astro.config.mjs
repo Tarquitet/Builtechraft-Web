@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';   // ← NUEVO
+import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -7,8 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://btc.tarquitet.com',
-  output: 'static',                              // ← así (el default)
-  adapter: cloudflare(),                         // ← NUEVO, clave
+  output: 'static',
+  adapter: cloudflare(),
   integrations: [mdx(), sitemap()],
   i18n: {
     locales: ['es', 'en'],
@@ -17,5 +17,10 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    resolve: {
+      alias: {
+        '@': './src',   // ← AGREGA ESTO
+      },
+    },
   },
 });
