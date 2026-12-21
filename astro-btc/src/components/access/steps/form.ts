@@ -1,5 +1,5 @@
 import type { StepRenderer } from '../types';
-import { stepHeader, navFooter, bindNav, selectedLabel } from './_shared';
+import { stepHeader, navFooter, bindNav } from './_shared';
 import { verifyUsername, submitRequest, mapService } from './_formActions';
 
 const ACCOUNT_OPTIONS: { value: string; label: string }[] = [
@@ -11,6 +11,7 @@ export const render: StepRenderer = (step, state, utils, content) => {
   if (!step) return;
 
   const currentAccountType = state.selected.accountType || 'premium';
+  const defaultSubmitText = step.submitText || 'Submit request';
   let verified: { uuid: string; name: string; type: string } | null = null;
   let isSubmitting = false;
 
@@ -70,7 +71,7 @@ export const render: StepRenderer = (step, state, utils, content) => {
 
       <button type="submit" id="form-submit" disabled
         class="w-full px-8 py-4 bg-btc-orange text-white font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-        ${step.submitText || 'Submit request'}
+        ${defaultSubmitText}
       </button>
       <p id="form-status" class="text-center text-sm min-h-[1.5rem]"></p>
     </form>
@@ -94,7 +95,6 @@ export const render: StepRenderer = (step, state, utils, content) => {
     const template = (utils.ui as any)[key];
     if (template) return template.replace('{name}', name);
     
-    // Fallback si no existe la traducción en el JSON
     const networkName = accountType === 'premium' ? 'Mojang' : 'Ely.by';
     return `❌ ${name} not found on ${networkName}. Check the username or change account type.`;
   }
@@ -111,7 +111,10 @@ export const render: StepRenderer = (step, state, utils, content) => {
     if (submitBtn) submitBtn.disabled = !checkFormValidity() || isSubmitting;
   }
 
-  usernameInput?.addEventListener('input', updateSubmitButton);
+  usernameInput?.addEventListener('input', () => {
+    verified = null;
+    updateSubmitButton();
+  });
   rulesCheckbox?.addEventListener('change', updateSubmitButton);
 
   // ===== Al cambiar el tipo de cuenta, limpiar verificación =====
@@ -168,7 +171,7 @@ export const render: StepRenderer = (step, state, utils, content) => {
   }
   form.querySelectorAll('input').forEach((i) => i.addEventListener('blur', () => validateField(i as HTMLInputElement)));
 
-  // ===== Bloquear/Desbloquear campos =====
+  // ===== Bloquear/Desbloquear campos y Cooldown =====
   function lockForm(): void {
     isSubmitting = true;
     form.querySelectorAll('input, select, button').forEach((el) => {
@@ -184,13 +187,44 @@ export const render: StepRenderer = (step, state, utils, content) => {
     updateSubmitButton();
   }
 
+  function startCooldown(seconds = 5): void {
+    let remaining = seconds;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = `${defaultSubmitText} (${remaining}s)`;
+    }
+
+    const timer = window.setInterval(() => {
+      remaining--;
+      if (!submitBtn || !submitBtn.isConnected) {
+        window.clearInterval(timer);
+        return;
+      }
+      if (remaining > 0) {
+        submitBtn.textContent = `${defaultSubmitText} (${remaining}s)`;
+            } else {
+        window.clearInterval(timer);
+        submitBtn.textContent = defaultSubmitText;
+        verified = null;
+        if (usernameInput) usernameInput.value = '';
+        if (rulesCheckbox) rulesCheckbox.checked = false;
+        if (verifyStatus) {
+          verifyStatus.textContent = '';
+          verifyStatus.className = 'text-xs min-h-[1rem]';
+        }
+        unlockForm();
+      }
+
+    }, 1000);
+  }
+
   // ===== Submit =====
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const inputs = Array.from(form.querySelectorAll('input')) as HTMLInputElement[];
     if (!inputs.map(validateField).every(Boolean)) return;
 
-    // 1. Construir data ANTES de bloquear el form (para que FormData capture los valores)
+    // 1. Construir data ANTES de bloquear el form
     const formData = new FormData(form);
     const data: Record<string, any> = {};
     (step.fields || []).forEach((f) => {
@@ -240,20 +274,18 @@ export const render: StepRenderer = (step, state, utils, content) => {
         statusEl.innerHTML = `✅ ${result.detail || step.successMessage || 'Sent'}`;
         statusEl.className = 'text-center text-sm text-green-500 font-bold';
       }
+      startCooldown(5);
     } else {
       if (result.message === 'banned') {
         const discordLink = utils.links?.discord || '#';
         const discordText = utils.ui.joinDiscord || 'Join Discord';
         statusEl.innerHTML = `🚫 ${result.detail || 'You are banned.'} <a href="${discordLink}" target="_blank" rel="noopener noreferrer" class="text-btc-orange underline ml-1">${discordText}</a>`;
+        startCooldown(5);
       } else {
         statusEl.innerHTML = `❌ ${result.detail || result.message || 'Error'}`;
-      }
-      statusEl.className = 'text-center text-sm text-red-500 font-bold';
-      
-      // Desbloquear solo si fue error para que pueda reintentar
-      if (result.message !== 'banned' && result.message !== 'whitelist') {
         unlockForm();
       }
+      statusEl.className = 'text-center text-sm text-red-500 font-bold';
     }
   });
 
