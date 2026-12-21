@@ -2,7 +2,7 @@
   "step": 7,
   "type": "form",
   "translationKey": "whitelist",
-  "endpoint": "https://btc.tarquitet.com/api/whitelist",
+  "endpoint": "https://btc-whitelist-proxy.pintoarquitecto.workers.dev",
   "secret": "",
   "submitText": "Submit request",
   "successMessage": "✅ Request sent. An admin will review it soon.",
