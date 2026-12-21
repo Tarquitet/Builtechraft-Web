@@ -1,0 +1,26 @@
+{
+  "step": 7,
+  "type": "form",
+  "translationKey": "whitelist",
+  "endpoint": "https://script.google.com/macros/s/AKfycbyvbL2qTqyDKj3TY14GqhElCJZacS34oedX0oLO3pGT7FOYGhVwRu5Gl1u5mjxbEPI8/exec",
+  "secret": "a7436115ed712e405dc2a4b2b75e39ccdb4b8e4afcba646f9e931a9b8d2866ea1e5c503a482c721972ef33fcd2928d9660dd2513425166b19ad288ed1f94ed37",
+  "submitText": "Submit request",
+  "successMessage": "✅ Request sent. An admin will review it soon.",
+  "fields": [
+    {
+      "name": "username",
+      "label": "Username",
+      "type": "text",
+      "required": true,
+      "placeholder": "Username",
+      "validate": "username",
+      "verify": true
+    },
+    {
+      "name": "acceptRules",
+      "label": "I have read and accept the server rules",
+      "type": "checkbox",
+      "required": true
+    }
+  ]
+}

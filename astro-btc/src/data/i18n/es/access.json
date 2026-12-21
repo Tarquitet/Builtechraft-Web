@@ -1,4 +1,9 @@
 {
+  "username": {
+  "label": "Usuario",
+  "title": "Validación de Usuario",
+  "description": "Ingresa tu nombre de usuario y haz clic para solitar acceso a la whitelist."
+},
   "ui": {
     "rulesTitle": "Normas de la comunidad",
     "rulesDescription": "Antes de entrar, debes leer y aceptar las reglas.",
@@ -13,7 +18,38 @@
     "copiedAddress": "Copiado",
     "copyAddressFailed": "No se pudo copiar",
     "step": "Paso",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "sending": "Enviando...",
+    "requiredField": "Este campo es obligatorio",
+    "invalidUsername": "Nombre inválido (3-16 caracteres: letras, números, _)",
+    "requestSent": "✅ Solicitud enviada. Un admin la revisará pronto.",
+    "requestWhitelist": "Solicitar whitelist",
+    "restart": "Empezar de nuevo",
+    "accountTypeLabel": "Tipo de cuenta",
+    "noOptions": "No hay opciones para tu selección.",
+    "verify": "Verificar",
+    "verifying": "Verificando...",
+    "usernameNotFound": "❌ Usuario no encontrado en esa red",
+    "changeAccountHint": "Puedes cambiar esto si te equivocaste antes.",
+    "joinDiscord": "Únete a Discord",
+    "usernameNotFoundPremium": "❌ {name} no encontrado en Mojang. Verifica el nombre o cambia el tipo de cuenta.",
+    "usernameNotFoundElyby": "❌ {name} no encontrado en Ely.by. Verifica el nombre o cambia el tipo de cuenta."
+  },
+  "whitelist": {
+    "label": "Solicitud",
+    "title": "Solicita tu whitelist",
+    "subtitle": "Confirma tus datos y un admin revisará tu solicitud.",
+    "submitText": "Enviar solicitud",
+    "successMessage": "✅ Solicitud enviada. Un admin la revisará pronto.",
+    "fields": {
+      "username": {
+        "label": "Nombre de usuario",
+        "placeholder": "Usuario"
+      },
+      "acceptRules": {
+        "label": "He leído y acepto las normas del servidor"
+      }
+    }
   },
   "steps": {
     "rules": {
