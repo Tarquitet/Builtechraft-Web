@@ -49,7 +49,7 @@ const bootstrapJson = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 
-<section id="access-wizard-section" class="pb-12 md:pb-24 pt-0 relative">
+<section id="access-wizard-section" class="pb-12 md:pb-24 pt-10 md:pt-14 relative">
   <div class="container mx-auto px-6 max-w-6xl relative z-10">
     <div class="mb-8 md:mb-16" id="progress-bar-container"></div>
     <div class="access-wizard-panel wizard-glass p-6 md:p-12">
@@ -122,7 +122,7 @@ const bootstrapJson = JSON.stringify({
     };
 
     window.addEventListener('btc:config-loaded', (e) => {
-      serverConfig = { ...serverConfig, ...e.detail };
+      Object.assign(serverConfig, e.detail);
       const guideStep = findStepByType('guide');
       if (guideStep && state.currentStep === guideStep.step && stepRenderers[guideStep.type]) {
         stepRenderers[guideStep.type](guideStep, state, utils, content);

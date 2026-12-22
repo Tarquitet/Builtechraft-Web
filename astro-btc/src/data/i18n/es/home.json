@@ -13,10 +13,10 @@
   },
   "hero": {
     "scrollDown": "Bajar",
-    "description": "Buscando el equilibrio entre la esencia de Minecraft y las mejoras que unen la creatividad artística con el ingenio.",
+    "description": "Buscando el potencial del Minecraft base, sin depender de mods complejos o que cambien su contenido.",
     "buttons": {
       "discord": "Discord",
-      "explore": "Ver más del servidor",
+      "explore": "Ver más",
       "play": "Jugar"
     }
   },

@@ -22,7 +22,7 @@ export const render: StepRenderer = (step, state, utils, content) => {
     return;
   }
 
-  const displayVersion = state.selected.edition === 'bedrock' ? utils.serverConfig.BedrockVer : utils.serverConfig.JavaMax;
+  const displayVersion = state.selected.edition === 'bedrock' ? utils.serverConfig.BedrockVer : utils.serverConfig.JavaMin;
 
   const escapeHtml = (value: any): string =>
     String(value ?? '').replace(/[&<>"']/g, (c) =>

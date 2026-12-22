@@ -20,9 +20,50 @@ const actions: HeroActionData[] = [
     <div class="hero-bg-image" style={{ '--hero-background': `url('${links.assets.heroBackground}')` }}></div>
     <div class="hero-overlay"></div>
 
-    <div class="hero-content">
+        <div class="hero-content">
         <img src={links.assets.logoText} alt="" class="hero-logo" />
         <p class="hero-description">{h.description}</p>
+        <div id="hero-server-status" class="hero-status hidden">
+            <span class="status-dot"></span>
+            <span class="status-text">Verificando...</span>
+        </div>
         <HeroActions actions={actions} />
     </div>
 </section>
+
+<script>
+  async function updateHeroStatus(config: any) {
+    const box = document.getElementById('hero-server-status');
+    const ip = config?.JavaSmp;
+    if (!box || !ip || ip === 'null') return;
+
+    box.classList.remove('hidden');
+    const dot = box.querySelector('.status-dot') as HTMLElement;
+    const text = box.querySelector('.status-text') as HTMLElement;
+
+    try {
+      const t0 = performance.now();
+      const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}`);
+      const data = await res.json();
+      const ms = Math.round(performance.now() - t0);
+
+      if (data.online) {
+        dot.style.background = '#22c55e';
+        const players = `${data.players?.online ?? 0}/${data.players?.max ?? 0}`;
+        text.textContent = `ONLINE • ${players} jugadores • ${ms}ms`;
+      } else {
+        dot.style.background = '#ef4444';
+        text.textContent = 'OFFLINE';
+      }
+    } catch {
+      dot.style.background = '#ef4444';
+      text.textContent = 'OFFLINE';
+    }
+  }
+
+    const cached = sessionStorage.getItem('btc_config');
+  if (cached) {
+    try { updateHeroStatus(JSON.parse(cached)); } catch {}
+  }
+  window.addEventListener('btc:config-loaded', (e: any) => updateHeroStatus(e.detail));
+</script>

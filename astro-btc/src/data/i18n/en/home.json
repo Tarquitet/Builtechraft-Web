@@ -13,10 +13,10 @@
   },
   "hero": {
     "scrollDown": "Scroll down",
-    "description": "Bringing together the essence of Minecraft and thoughtful enhancements that unite artistic creativity and ingenuity.",
+    "description": "Exploring the potential of the vanilla base, againts that complex mods adding unnecesary things.",
     "buttons": {
       "discord": "Discord",
-      "explore": "Discover the server",
+      "explore": "See more",
       "play": "Play"
     }
   },

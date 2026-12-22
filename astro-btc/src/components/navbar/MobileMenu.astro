@@ -53,7 +53,7 @@ const { mainItems, dropdowns, locale, targetLocale, switchHref, dict, getLink, l
                   const subUrl = localizeHref(sub.keyLink, sub.href, subLocalized);
                   const subLabel = sub.name || dict.common.navigation[sub.id] || sub.id;
                   return (
-                    <a href={subUrl} class="mobile-submenu-link block" target={sub.isExternal ? "_blank" : "_self"} rel={sub.isExternal ? "noopener noreferrer" : undefined}>
+                    <a href={subUrl} class="mobile-submenu-link block" data-target={sub.id} target={sub.isExternal ? "_blank" : "_self"} rel={sub.isExternal ? "noopener noreferrer" : undefined}>
                       {subLabel}
                     </a>
                   );

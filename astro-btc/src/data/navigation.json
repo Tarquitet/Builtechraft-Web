@@ -2,7 +2,7 @@
   "main": [
     { "id": "home", "keyLink": "inicio", "localized": true },
     { "id": "about", "keyLink": "about", "localized": true },
-    { "id": "maps", "keyLink": "aboutMundos", "localized": true },
+    { "id": "maps", "hasDropdown": true, "dropdownKey": "maps_drop", "localized": false },
     { "id": "donate", "keyLink": "donate", "isExternal": true, "localized": false },
     { "id": "rules", "keyLink": "rules", "localized": true },
     { "id": "discord", "keyLink": "discord", "isExternal": true, "localized": false },
@@ -14,6 +14,10 @@
       { "id": "wikiPortal", "keyLink": "wiki", "localized": true, "isPrimary": true },
       { "id": "faq", "keyLink": "wikiFaq", "localized": true },
       { "id": "history", "keyLink": "wikiHistoria", "localized": true }
+    ],
+    "maps_drop": [
+      { "id": "mapSurvival", "name": "Survival", "href": "#", "isExternal": true, "localized": false },
+      { "id": "mapCreative", "name": "Creativo", "href": "#", "isExternal": true, "localized": false }
     ]
   }
 }

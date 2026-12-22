@@ -40,7 +40,7 @@ const stats: StatDefinition[] = statsConfig;
     import { getModsAndDatapacks } from '../../utils/sheetsClient.js';
 
     type RuntimeConfig = {
-        JavaMax?: string;
+        JavaMin?: string;
         isBedrock?: boolean;
         isMultiVersion?: boolean;
     };
@@ -102,8 +102,8 @@ const stats: StatDefinition[] = statsConfig;
         if (!row) return;
 
         const version = row.querySelector<HTMLElement>('[data-stat-source="version"] .stats-value');
-        if (version && data.JavaMax) {
-            version.textContent = data.JavaMax.replace('.x', '');
+        if (version && data.JavaMin) {
+            version.textContent = data.JavaMin.replace('.x', '');
         }
 
         row.querySelectorAll<HTMLElement>('[data-stat-detection]').forEach((card) => {

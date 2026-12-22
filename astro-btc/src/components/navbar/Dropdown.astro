@@ -24,6 +24,7 @@ const { label, items, isActive = false, dropdownId } = Astro.props;
     {items.map((item) => (
       <a 
         href={item.href} 
+        data-target={item.id}
         target={item.isExternal ? "_blank" : "_self"}
         rel={item.isExternal ? "noopener noreferrer" : undefined}
         class="submenu-link block"

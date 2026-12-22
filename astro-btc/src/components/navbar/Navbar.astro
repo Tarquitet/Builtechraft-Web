@@ -89,7 +89,8 @@ const localizeHref = (keyLink: string | undefined, href: string | undefined, loc
                 
                 const isPlayButton = item.id === 'play' || item.keyLink === 'ingreso';
                 const subItems = item.dropdownKey ? (dropdowns as any)[item.dropdownKey] : [];
-                const isActive = Astro.url.pathname.includes(item.href || item.keyLink || '');
+                const matchPath = item.href || item.keyLink;
+                const isActive = matchPath ? Astro.url.pathname.includes(matchPath) : false;
 
                 if (item.hasDropdown && subItems.length > 0) {
                     return (

@@ -82,6 +82,7 @@
     .stats-card--last-odd {
         grid-column: auto;
         width: auto;
+        justify-self: stretch;
     }
 }
 

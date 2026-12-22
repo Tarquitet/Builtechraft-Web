@@ -279,7 +279,7 @@ export const render: StepRenderer = (step, state, utils, content) => {
       if (result.message === 'banned') {
         const discordLink = utils.links?.discord || '#';
         const discordText = utils.ui.joinDiscord || 'Join Discord';
-        statusEl.innerHTML = `🚫 ${result.detail || 'You are banned.'} <a href="${discordLink}" target="_blank" rel="noopener noreferrer" class="text-btc-orange underline ml-1">${discordText}</a>`;
+        statusEl.innerHTML = `🚫 ${result.detail || 'You are banned.'}`;
         startCooldown(5);
       } else {
         statusEl.innerHTML = `❌ ${result.detail || result.message || 'Error'}`;
