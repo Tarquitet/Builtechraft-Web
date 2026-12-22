@@ -80,9 +80,19 @@ export async function getModsAndDatapacks(locale = 'es') {
   };
 }
 
-export async function getNewsData(locale = 'es') {
+const NEWS_CDN_BASE = 'https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@main/builtechraft-web';
+
+export async function getNewsIndex(locale = 'es') {
   const validLocale = getValidLocale(locale);
-  const url = `https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@main/builtechraft-web/${validLocale}/news.json`;
-  const data = await fetchWithCache('news', url, validLocale);
-  return Array.isArray(data?.items) ? data : { updatedAt: null, items: [] };
+  const url = `${NEWS_CDN_BASE}/${validLocale}/news/index.json`;
+  const data = await fetchWithCache('news_index', url, validLocale);
+  return Array.isArray(data?.years) ? data : { updatedAt: null, years: [], counts: {} };
 }
+
+export async function getNewsByYear(locale = 'es', year) {
+  const validLocale = getValidLocale(locale);
+  const url = `${NEWS_CDN_BASE}/${validLocale}/news/${year}.json`;
+  const data = await fetchWithCache(`news_${year}`, url, validLocale);
+  return Array.isArray(data?.items) ? data.items : [];
+}
+

@@ -50,7 +50,7 @@ const t = dict.common.news;
 </section>
 
 <script>
-  import { getNewsData } from '../../utils/sheetsClient.js';
+  import { getNewsIndex, getNewsByYear } from '../../utils/sheetsClient.js';
 
   interface NewsItem {
     id: string;
@@ -70,7 +70,10 @@ const t = dict.common.news;
   if (root && feedEl && archiveEl) {
     const locale = root.dataset.locale || 'es';
     const t = JSON.parse(root.dataset.i18n || '{}');
-    let allItems: NewsItem[] = [];
+
+    let availableYears: string[] = [];
+    let yearCounts: Record<string, number> = {};
+    const itemsByYear = new Map<string, NewsItem[]>();
     let activeFilter = 'all';
 
     const formatMonth = (ym: string) => {
@@ -86,45 +89,80 @@ const t = dict.common.news;
       });
     };
 
-    const renderArchive = (items: NewsItem[]) => {
-      const byYear = new Map<string, Map<string, number>>();
+    const ensureYearLoaded = async (year: string) => {
+      if (itemsByYear.has(year)) return itemsByYear.get(year)!;
+      const items = await getNewsByYear(locale, year);
+      itemsByYear.set(year, items);
+      return items;
+    };
 
+    const ensureAllYearsLoaded = async () => {
+      const missing = availableYears.filter((y) => !itemsByYear.has(y));
+      if (missing.length === 0) return;
+      await Promise.all(missing.map((y) => ensureYearLoaded(y)));
+    };
+
+    const renderYearMonths = (year: string) => {
+      const container = archiveEl.querySelector<HTMLElement>(`[data-months-for="${year}"]`);
+      if (!container) return;
+
+      const items = itemsByYear.get(year) || [];
+      const monthsMap = new Map<string, number>();
       items.forEach((item) => {
-        if (!byYear.has(item.year)) byYear.set(item.year, new Map());
-        const months = byYear.get(item.year)!;
-        months.set(item.month, (months.get(item.month) || 0) + 1);
+        monthsMap.set(item.month, (monthsMap.get(item.month) || 0) + 1);
       });
 
-      const years = Array.from(byYear.keys()).sort((a, b) => b.localeCompare(a));
+      const months = Array.from(monthsMap.entries()).sort((a, b) => b[0].localeCompare(a[0]));
 
-      archiveEl.innerHTML = years
-        .map((year) => {
-          const months = Array.from(byYear.get(year)!.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+      container.innerHTML = months
+        .map(
+          ([ym, count]) => `
+          <button type="button" class="news-filter-btn ${activeFilter === ym ? 'is-active' : ''}" data-filter="${ym}">
+            <span>${formatMonth(ym)}</span>
+            <span class="news-count">${count}</span>
+          </button>
+        `
+        )
+        .join('');
+    };
+
+    const renderArchive = () => {
+      archiveEl.innerHTML = availableYears
+        .map((year, idx) => {
+          const isFirst = idx === 0;
+          const total = yearCounts[year] ?? 0;
           return `
-            <details open>
-              <summary class="news-year-summary">${year}</summary>
-              <div class="space-y-1 mt-1">
-                ${months
-                  .map(
-                    ([ym, count]) => `
-                    <button type="button" class="news-filter-btn" data-filter="${ym}">
-                      <span>${formatMonth(ym)}</span>
-                      <span class="news-count">${count}</span>
-                    </button>
-                  `
-                  )
-                  .join('')}
+            <details data-year-details="${year}" ${isFirst ? 'open' : ''}>
+              <summary class="news-year-summary flex items-center justify-between">
+                <span>${year}</span>
+                <span class="news-count">${total}</span>
+              </summary>
+              <div class="space-y-1 mt-1" data-months-for="${year}">
+                <p class="text-xs text-theme-muted px-2 py-1">${t.loading || '...'}</p>
               </div>
             </details>
           `;
         })
         .join('');
+
+      if (availableYears[0] && itemsByYear.has(availableYears[0])) {
+        renderYearMonths(availableYears[0]);
+      }
+    };
+
+    const getVisibleItems = (): NewsItem[] => {
+      if (/^\d{4}-\d{2}$/.test(activeFilter)) {
+        const year = activeFilter.slice(0, 4);
+        return (itemsByYear.get(year) || []).filter((i) => i.month === activeFilter);
+      }
+      if (/^\d{4}$/.test(activeFilter)) {
+        return itemsByYear.get(activeFilter) || [];
+      }
+      return availableYears.flatMap((y) => itemsByYear.get(y) || []);
     };
 
     const renderFeed = () => {
-      const filtered = /^\d{4}-\d{2}$/.test(activeFilter)
-        ? allItems.filter((i) => i.month === activeFilter)
-        : allItems;
+      const filtered = getVisibleItems();
 
       if (filtered.length === 0) {
         feedEl.innerHTML = `
@@ -173,13 +211,36 @@ const t = dict.common.news;
         .join('');
     };
 
-    root.addEventListener('click', (e) => {
+    // Cargar meses bajo demanda cuando el usuario abre un año en el sidebar
+    archiveEl.addEventListener(
+      'toggle',
+      async (e) => {
+        const details = e.target as HTMLDetailsElement;
+        if (!details.open) return;
+        const year = details.dataset.yearDetails;
+        if (!year) return;
+
+        await ensureYearLoaded(year);
+        renderYearMonths(year);
+      },
+      true
+    );
+
+    root.addEventListener('click', async (e) => {
       const target = e.target as HTMLElement;
 
       const filterBtn = target.closest<HTMLButtonElement>('[data-filter]');
       if (filterBtn && filterBtn.dataset.filter) {
         activeFilter = filterBtn.dataset.filter;
         setActiveButton(activeFilter);
+
+        if (activeFilter === 'all') {
+          await ensureAllYearsLoaded();
+          availableYears.forEach((y) => renderYearMonths(y));
+        } else if (/^\d{4}-\d{2}$/.test(activeFilter)) {
+          await ensureYearLoaded(activeFilter.slice(0, 4));
+        }
+
         renderFeed();
         return;
       }
@@ -200,12 +261,25 @@ const t = dict.common.news;
 
     (async () => {
       try {
-        const data = await getNewsData(locale);
-        allItems = data.items || [];
+        const index = await getNewsIndex(locale);
+        availableYears = index.years || [];
+        yearCounts = index.counts || {};
 
-        if (countAllEl) countAllEl.textContent = String(allItems.length);
+        const totalCount = Object.values(yearCounts).reduce((acc, n) => acc + n, 0);
+        if (countAllEl) countAllEl.textContent = String(totalCount);
 
-        renderArchive(allItems);
+        if (availableYears.length === 0) {
+          renderFeed();
+          return;
+        }
+
+        // Carga inicial rápida: solo el año más reciente
+        const latestYear = availableYears[0];
+        activeFilter = latestYear;
+        await ensureYearLoaded(latestYear);
+
+        renderArchive();
+        setActiveButton('all');
         renderFeed();
       } catch (err) {
         console.error('Error cargando noticias:', err);
@@ -218,3 +292,4 @@ const t = dict.common.news;
     })();
   }
 </script>
+
