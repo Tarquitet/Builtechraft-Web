@@ -126,10 +126,12 @@ const socialImageURL = new URL(image, Astro.url);
 <!-- SCRIPT GLOBAL PARA ACTUALIZAR ENLACES DINÁMICOS -->
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
+    const isValidUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+
     async function checkUrlOnline(url) {
-      if (!url || url === 'null' || url === '#') return false;
+      if (!isValidUrl(url)) return false;
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 3000);
+      const timer = setTimeout(() => ctrl.abort(), 5000);
       try {
         await fetch(url, { mode: 'no-cors', signal: ctrl.signal });
         return true;
@@ -140,37 +142,70 @@ const socialImageURL = new URL(image, Astro.url);
       }
     }
 
-    async function updateMapsDropdown(data) {
-      const svOk = await checkUrlOnline(data.MapaSurvival);
-      const crOk = await checkUrlOnline(data.MapaCreativo);
+    function applyMapLinks(data) {
+      const svUrl = isValidUrl(data.MapaSurvival) ? data.MapaSurvival.trim() : '';
+      const crUrl = isValidUrl(data.MapaCreativo) ? data.MapaCreativo.trim() : '';
 
       document.querySelectorAll('a[data-target="mapSurvival"], a[data-target="drop-map-sv"]').forEach((el) => {
-        el.style.display = svOk ? '' : 'none';
-        if (svOk) { el.href = data.MapaSurvival; el.target = '_blank'; }
+        if (svUrl) {
+          el.href = svUrl;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
       });
 
       document.querySelectorAll('a[data-target="mapCreative"], a[data-target="drop-map-cr"]').forEach((el) => {
-        el.style.display = crOk ? '' : 'none';
-        if (crOk) { el.href = data.MapaCreativo; el.target = '_blank'; }
+        if (crUrl) {
+          el.href = crUrl;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
       });
 
-      const anyMap = svOk || crOk;
+      const anyMap = Boolean(svUrl || crUrl);
       document
         .querySelectorAll('[data-dropdown-target="drop-maps"], [data-dropdown-id="mobile-drop-maps"]')
         .forEach((btn) => {
           const wrapper = btn.closest('div, li');
           if (wrapper) wrapper.style.display = anyMap ? '' : 'none';
         });
+
+      return { svUrl, crUrl };
+    }
+
+    async function updateMapsDropdown(data) {
+      const { svUrl, crUrl } = applyMapLinks(data);
+
+      // Diagnóstico no bloqueante (nunca oculta el enlace)
+      if (svUrl) {
+        checkUrlOnline(svUrl).then((ok) => {
+          document.querySelectorAll('a[data-target="mapSurvival"], a[data-target="drop-map-sv"]')
+            .forEach((el) => el.setAttribute('data-online', String(ok)));
+        });
+      }
+      if (crUrl) {
+        checkUrlOnline(crUrl).then((ok) => {
+          document.querySelectorAll('a[data-target="mapCreative"], a[data-target="drop-map-cr"]')
+            .forEach((el) => el.setAttribute('data-online', String(ok)));
+        });
+      }
     }
 
     const updateDynamicLinks = (data) => {
       if (!data) return;
 
       const setLinksByTarget = (targetName, url) => {
-        if (url && url !== '#' && url !== 'null') {
+        if (isValidUrl(url)) {
           document.querySelectorAll(`a[data-target="${targetName}"]`).forEach((link) => {
-            link.href = url;
+            link.href = url.trim();
             link.target = '_blank';
+            link.rel = 'noopener noreferrer';
           });
         }
       };
@@ -191,6 +226,7 @@ const socialImageURL = new URL(image, Astro.url);
     });
   });
 </script>
+
 
     <BackToTop />
     </body>
