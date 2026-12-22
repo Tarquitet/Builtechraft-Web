@@ -16,7 +16,8 @@
     "menu": "Menú",
     "backToTop": "Volver arriba",
     "switchToEnglish": "Cambiar a inglés",
-    "switchToSpanish": "Cambiar a español"
+    "switchToSpanish": "Cambiar a español",
+    "news": "Noticias"
   },
   "footer": {
     "unrelatedToMojang": "Sin relación con Mojang",
@@ -57,6 +58,19 @@
     "spoilerHint": "— haz clic para revelar",
     "navigation": "Ruta de navegación",
     "updated": "Actualizado:"
+  },
+  "news": {
+    "title": "Noticias y Anuncios",
+    "description": "Últimas novedades, cambios y eventos de Builtechraft SMP.",
+    "loading": "Cargando noticias...",
+    "empty": "No hay noticias para este filtro.",
+    "error": "No se pudieron cargar las noticias. Intenta recargar la página.",
+    "filterAll": "Todas",
+    "filterImportant": "Importantes",
+    "archiveTitle": "Archivo por fecha",
+    "badgeImportant": "Importante",
+    "readMore": "Leer completa",
+    "readLess": "Ocultar"
   },
   "rules": {
     "title": "Normas de Builtechraft",

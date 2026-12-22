@@ -1,0 +1,269 @@
+/* =========================================
+   SIDEBAR
+   ========================================= */
+.news-sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--text-accent);
+  border-radius: 0.75rem;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.news-sidebar-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.news-filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.news-filter-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-card-hover);
+  border-color: var(--border-subtle);
+}
+
+.news-filter-btn.is-active {
+  color: var(--text-main);
+  font-weight: 600;
+  background: var(--bg-card-hover);
+  border-color: var(--border-accent);
+  box-shadow: inset 3px 0 0 var(--text-accent);
+}
+
+.news-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-alternate);
+  color: var(--text-muted);
+}
+
+.news-filter-btn.is-active .news-count {
+  background: var(--text-accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+}
+
+.news-year-summary {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-accent);
+  cursor: pointer;
+  user-select: none;
+  padding: 0.25rem 0;
+  list-style: none;
+}
+
+.news-year-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* =========================================
+   TARJETAS DE NOTICIAS (SÓLIDAS, SIN DEGRADADOS)
+   ========================================= */
+.news-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.news-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--border-subtle);
+  transition: background 0.2s ease;
+}
+
+.news-card:hover {
+  border-color: var(--border-accent);
+}
+
+.news-card:hover::before {
+  background: var(--text-accent);
+}
+
+.news-date-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.35rem;
+  background: var(--bg-alternate);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.news-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+/* =========================================
+   TIPOGRAFÍA Y MULTIMEDIA
+   ========================================= */
+.news-prose,
+.news-excerpt {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.news-prose p {
+  margin-top: 0.85rem;
+}
+
+.news-prose p:first-child {
+  margin-top: 0;
+}
+
+.news-prose h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.news-prose ul,
+.news-prose ol {
+  margin: 0.9rem 0;
+  padding-left: 1.5rem;
+}
+
+.news-prose ul {
+  list-style: disc;
+}
+
+.news-prose ol {
+  list-style: decimal;
+}
+
+.news-prose li {
+  margin: 0.4rem 0;
+}
+
+.news-prose li::marker {
+  color: var(--text-accent);
+}
+
+.news-prose a {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.news-prose a:hover {
+  opacity: 0.8;
+}
+
+.news-prose blockquote {
+  border-left: 3px solid var(--text-accent);
+  background: var(--bg-alternate);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1rem 0;
+  font-style: italic;
+}
+
+.news-prose code {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--bg-alternate);
+  color: var(--text-main);
+  font-size: 0.9em;
+}
+
+.news-prose > div:has(iframe) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.35rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #000;
+}
+
+.news-prose iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.news-prose img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  margin: 1.35rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.news-toggle {
+  margin-top: 1.25rem;
+  padding: 0.45rem 1rem;
+  border-radius: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+  background: var(--bg-alternate);
+  border: 1px solid var(--border-accent);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.news-toggle:hover {
+  background: var(--text-accent);
+  color: var(--text-on-accent);
+}
+
+@media (max-width: 640px) {
+  .news-card {
+    padding: 1.35rem 1.25rem;
+  }
+}

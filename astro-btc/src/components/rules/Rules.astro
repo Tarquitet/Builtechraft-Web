@@ -1,4 +1,5 @@
 ---
+import '../../styles/components/rules/Rules.css';
 import { getRulesData } from '../../utils/sheetsClient.js';
 import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
 import RuleSection from './RuleSection.astro';
@@ -6,36 +7,89 @@ import RuleSection from './RuleSection.astro';
 const locale = getLocaleFromPath(Astro.url.pathname);
 const dict = getDictionary(locale);
 const data = await getRulesData(locale);
+const sections = data?.sections || [];
+const allLabel = locale === 'en' ? 'All' : 'Todas';
 ---
 
-<section id="reglas" class="py-24 bg-theme-panel relative min-h-screen">
-  <div class="container mx-auto px-6 max-w-4xl relative z-10">
-    
-    <div class="text-center mb-12">
-      <h2 class="text-4xl md:text-5xl font-display font-bold text-theme-main uppercase tracking-tight">
+<section id="reglas" class="pt-6 pb-20 bg-theme-panel relative min-h-screen">
+  <div class="container mx-auto px-6 max-w-6xl relative z-10">
+    <div class="text-center mb-10">
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-theme-main uppercase tracking-wider">
         {dict.common.rules.title}
       </h2>
-      <p class="text-theme-muted text-base mt-4 max-w-2xl mx-auto">
+      <p class="text-theme-muted text-lg mt-4 max-w-2xl mx-auto">
         {dict.common.rules.description}
       </p>
     </div>
 
-    {data && data.sections && data.sections.length > 0 ? (
-      <div class="space-y-10">
-        {data.sections.map((section: any) => (
-          <RuleSection 
-            id={section.id}
-            title={section.title}
-            icon={section.icon}
-            rules={section.rules}
-          />
-        ))}
+    {sections.length > 0 ? (
+      <div id="rules-root" class="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-8 items-start">
+        <!-- Sidebar de filtros (sticky) -->
+        <aside class="rules-sidebar lg:sticky lg:top-24">
+          <h3 class="rules-sidebar-label">{dict.common.rules.section}</h3>
+          <nav class="space-y-1.5" aria-label={dict.common.rules.title}>
+            <button type="button" class="rules-nav-link is-active cursor-pointer text-left" data-rule-filter="all">
+              <span class="rules-nav-id">*</span>
+              <span class="truncate">{allLabel}</span>
+            </button>
+
+            {sections.map((section: any) => (
+              <button
+                type="button"
+                class="rules-nav-link cursor-pointer text-left"
+                data-rule-filter={String(section.id)}
+              >
+                <span class="rules-nav-id">{section.id}</span>
+                <span class="truncate">{section.title}</span>
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <!-- Contenido de reglas -->
+        <div id="rules-list" class="space-y-8">
+          {sections.map((section: any) => (
+            <div data-rule-section={String(section.id)}>
+              <RuleSection
+                id={section.id}
+                title={section.title}
+                rules={section.rules}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     ) : (
-      <div class="text-center py-20 text-theme-muted border border-dashed border-theme-1 rounded-lg">
+      <div class="text-center py-20 text-theme-muted border border-dashed border-theme-1 rounded-xl">
         <p>{dict.common.rules.loading}</p>
       </div>
     )}
-
   </div>
 </section>
+
+<script>
+  const root = document.getElementById('rules-root');
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-rule-filter]');
+    const sections = root.querySelectorAll<HTMLElement>('[data-rule-section]');
+
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-rule-filter]');
+      if (!btn || !btn.dataset.ruleFilter) return;
+
+      const selected = btn.dataset.ruleFilter;
+
+      buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      sections.forEach((sec) => {
+        const show = selected === 'all' || sec.dataset.ruleSection === selected;
+        sec.classList.toggle('hidden', !show);
+      });
+
+      // Sube suavemente al inicio de la sección si el usuario estaba muy abajo
+      const rect = root.getBoundingClientRect();
+      if (rect.top < 80) {
+        window.scrollTo({ top: window.scrollY + rect.top - 100, behavior: 'smooth' });
+      }
+    });
+  }
+</script>

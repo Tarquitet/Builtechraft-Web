@@ -1,0 +1,220 @@
+---
+import '../../styles/components/news/News.css';
+import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const t = dict.common.news;
+---
+
+<section id="noticias" class="pt-6 pb-20 bg-theme-panel relative min-h-screen">
+  <div class="container mx-auto px-6 max-w-6xl relative z-10">
+    <div class="text-center mb-10">
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-theme-main uppercase tracking-wider">
+        {t.title}
+      </h2>
+      <p class="text-theme-muted text-lg mt-4 max-w-2xl mx-auto">
+        {t.description}
+      </p>
+    </div>
+
+    <div
+      id="news-root"
+      class="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-8 items-start"
+      data-locale={locale}
+      data-i18n={JSON.stringify(t)}
+    >
+      <!-- Sidebar -->
+      <aside class="news-sidebar lg:sticky lg:top-24 space-y-5">
+        <div id="news-quick-filters">
+          <button type="button" class="news-filter-btn is-active" data-filter="all">
+            <span>{t.filterAll}</span>
+            <span id="count-all" class="news-count">0</span>
+          </button>
+        </div>
+
+        <div class="border-t border-theme-1 pt-5">
+          <h3 class="news-sidebar-label">{t.archiveTitle}</h3>
+          <div id="news-archive" class="space-y-3"></div>
+        </div>
+      </aside>
+
+      <!-- Feed principal -->
+      <div id="news-feed" class="space-y-6">
+        <div class="text-center py-16 text-theme-muted border border-dashed border-theme-1 rounded-xl">
+          <p>{t.loading}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getNewsData } from '../../utils/sheetsClient.js';
+
+  interface NewsItem {
+    id: string;
+    date: string;
+    year: string;
+    month: string;
+    title: string;
+    excerpt: string;
+    html: string;
+  }
+
+  const root = document.getElementById('news-root');
+  const feedEl = document.getElementById('news-feed');
+  const archiveEl = document.getElementById('news-archive');
+  const countAllEl = document.getElementById('count-all');
+
+  if (root && feedEl && archiveEl) {
+    const locale = root.dataset.locale || 'es';
+    const t = JSON.parse(root.dataset.i18n || '{}');
+    let allItems: NewsItem[] = [];
+    let activeFilter = 'all';
+
+    const formatMonth = (ym: string) => {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, (m || 1) - 1, 1);
+      const label = d.toLocaleDateString(locale === 'en' ? 'en-US' : 'es-ES', { month: 'long' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    };
+
+    const setActiveButton = (filter: string) => {
+      root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.filter === filter);
+      });
+    };
+
+    const renderArchive = (items: NewsItem[]) => {
+      const byYear = new Map<string, Map<string, number>>();
+
+      items.forEach((item) => {
+        if (!byYear.has(item.year)) byYear.set(item.year, new Map());
+        const months = byYear.get(item.year)!;
+        months.set(item.month, (months.get(item.month) || 0) + 1);
+      });
+
+      const years = Array.from(byYear.keys()).sort((a, b) => b.localeCompare(a));
+
+      archiveEl.innerHTML = years
+        .map((year) => {
+          const months = Array.from(byYear.get(year)!.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+          return `
+            <details open>
+              <summary class="news-year-summary">${year}</summary>
+              <div class="space-y-1 mt-1">
+                ${months
+                  .map(
+                    ([ym, count]) => `
+                    <button type="button" class="news-filter-btn" data-filter="${ym}">
+                      <span>${formatMonth(ym)}</span>
+                      <span class="news-count">${count}</span>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </details>
+          `;
+        })
+        .join('');
+    };
+
+    const renderFeed = () => {
+      const filtered = /^\d{4}-\d{2}$/.test(activeFilter)
+        ? allItems.filter((i) => i.month === activeFilter)
+        : allItems;
+
+      if (filtered.length === 0) {
+        feedEl.innerHTML = `
+          <div class="text-center py-16 text-theme-muted border border-dashed border-theme-1 rounded-xl">
+            <p>${t.empty || 'No news.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      feedEl.innerHTML = filtered
+        .map((item, idx) => {
+          const isLong = item.html.length > 520;
+          const expandedByDefault = idx === 0 || !isLong;
+
+          return `
+            <article class="news-card">
+              <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="news-date-pill">${item.date}</span>
+              </div>
+
+              <h3 class="news-title">${item.title}</h3>
+
+              ${
+                isLong
+                  ? `
+                  <p class="news-excerpt ${expandedByDefault ? 'hidden' : ''}">
+                    ${item.excerpt}
+                  </p>
+                  <div class="news-prose ${expandedByDefault ? '' : 'hidden'}">
+                    ${item.html}
+                  </div>
+                  <button
+                    type="button"
+                    class="news-toggle"
+                    data-expanded="${expandedByDefault ? 'true' : 'false'}"
+                  >
+                    ${expandedByDefault ? t.readLess : t.readMore}
+                  </button>
+                `
+                  : `<div class="news-prose">${item.html}</div>`
+              }
+            </article>
+          `;
+        })
+        .join('');
+    };
+
+    root.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+
+      const filterBtn = target.closest<HTMLButtonElement>('[data-filter]');
+      if (filterBtn && filterBtn.dataset.filter) {
+        activeFilter = filterBtn.dataset.filter;
+        setActiveButton(activeFilter);
+        renderFeed();
+        return;
+      }
+
+      const toggleBtn = target.closest<HTMLButtonElement>('.news-toggle');
+      if (toggleBtn) {
+        const card = toggleBtn.closest('article');
+        const excerpt = card?.querySelector('.news-excerpt');
+        const prose = card?.querySelector('.news-prose');
+        const expanded = toggleBtn.dataset.expanded === 'true';
+
+        excerpt?.classList.toggle('hidden', !expanded);
+        prose?.classList.toggle('hidden', expanded);
+        toggleBtn.dataset.expanded = expanded ? 'false' : 'true';
+        toggleBtn.textContent = expanded ? t.readMore : t.readLess;
+      }
+    });
+
+    (async () => {
+      try {
+        const data = await getNewsData(locale);
+        allItems = data.items || [];
+
+        if (countAllEl) countAllEl.textContent = String(allItems.length);
+
+        renderArchive(allItems);
+        renderFeed();
+      } catch (err) {
+        console.error('Error cargando noticias:', err);
+        feedEl.innerHTML = `
+          <div class="text-center py-16 text-theme-muted border border-dashed border-theme-1 rounded-xl">
+            <p>${t.error || 'Error.'}</p>
+          </div>
+        `;
+      }
+    })();
+  }
+</script>

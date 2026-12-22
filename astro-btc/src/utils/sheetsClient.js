@@ -79,3 +79,10 @@ export async function getModsAndDatapacks(locale = 'es') {
     }),
   };
 }
+
+export async function getNewsData(locale = 'es') {
+  const validLocale = getValidLocale(locale);
+  const url = `https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@main/builtechraft-web/${validLocale}/news.json`;
+  const data = await fetchWithCache('news', url, validLocale);
+  return Array.isArray(data?.items) ? data : { updatedAt: null, items: [] };
+}

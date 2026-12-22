@@ -16,7 +16,8 @@
     "menu": "Menu",
     "backToTop": "Back to top",
     "switchToEnglish": "Switch to English",
-    "switchToSpanish": "Switch to Spanish"
+    "switchToSpanish": "Switch to Spanish",
+    "news": "News"
   },
   "footer": {
     "unrelatedToMojang": "Not affiliated with Mojang",
@@ -57,6 +58,19 @@
     "spoilerHint": "— click to reveal",
     "navigation": "Breadcrumb navigation",
     "updated": "Updated:"
+  },
+  "news": {
+    "title": "News & Announcements",
+    "description": "Latest updates, changes, and events from Builtechraft SMP.",
+    "loading": "Loading news...",
+    "empty": "No news found for this filter.",
+    "error": "Could not load news. Please try reloading the page.",
+    "filterAll": "All",
+    "filterImportant": "Important",
+    "archiveTitle": "Archive by date",
+    "badgeImportant": "Important",
+    "readMore": "Read full post",
+    "readLess": "Show less"
   },
   "rules": {
     "title": "Builtechraft rules",

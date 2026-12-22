@@ -5,6 +5,7 @@
     { "id": "maps", "hasDropdown": true, "dropdownKey": "maps_drop", "localized": false },
     { "id": "donate", "keyLink": "donate", "isExternal": true, "localized": false },
     { "id": "rules", "keyLink": "rules", "localized": true },
+    { "id": "news", "keyLink": "news", "localized": true },
     { "id": "discord", "keyLink": "discord", "isExternal": true, "localized": false },
     { "id": "wiki", "keyLink": "wiki", "localized": true, "isPrimary": true },
     { "id": "play", "keyLink": "ingreso", "localized": true, "isPrimary": true }

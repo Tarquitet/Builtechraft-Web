@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import News from '../../components/news/News.astro';
+import { getDictionary } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return ['es', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as 'es' | 'en';
+const dict = getDictionary(locale);
+---
+
+<Layout title={`${dict.common.news.title} | Builtechraft`} description={dict.common.news.description} lang={locale}>
+  <main class="pt-24 min-h-screen bg-theme-panel">
+    <News />
+  </main>
+</Layout>
