@@ -49,7 +49,7 @@ async function fetchWithCache(actionKey, endpointUrl, locale) {
 }
 
 export async function getClientConfig() {
-  return await fetchWithCache('config', `${GITHUB_BASE}/config.json`, 'es');
+  return await fetchWithCache('config', `${GITHUB_BASE}/config.json`, 'shared');
 }
 
 export async function getRoadmapData(locale = 'es') {
