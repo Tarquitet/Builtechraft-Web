@@ -1,49 +1,29 @@
 <script>
-    import { getClientConfig, getModsAndDatapacks } from '../../utils/sheetsClient.js';
+    import { getClientConfig } from '../../utils/sheetsClient.js';
 
     async function loadConfig() {
-        const CACHE_DURATION = 5 * 60 * 1000; // 5 minutos en milisegundos
+        const CACHE_DURATION = 5 * 60 * 1000;
         const cached = sessionStorage.getItem('btc_config');
         const cachedTime = sessionStorage.getItem('btc_config_time');
-        
-        // Si hay caché y no ha expirado, úsalo (instantáneo)
+
         if (cached && cachedTime && (Date.now() - parseInt(cachedTime) < CACHE_DURATION)) {
             const data = JSON.parse(cached);
             window.dispatchEvent(new CustomEvent('btc:config-loaded', { detail: data }));
             return;
         }
 
-        // Si no hay caché o expiró, pide a la API
         try {
             const configData = await getClientConfig();
-            
-            let isBedrock = false;
-            let isMultiVersion = false;
-            
-            try {
-                const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
-                const { mods } = await getModsAndDatapacks(locale);
-                
-                // TIPOS EXPLÍCITOS APLICADOS AQUÍ PARA SATISFACER A TYPESCRIPT
-                const modsNames = mods.map((mod: any) => (mod.Name || mod.name || '').toLowerCase());
-                isBedrock = modsNames.some((name: string) => name.includes('geyser'));
-                isMultiVersion = modsNames.some((name: string) => 
-                    name.includes('viaversion') || name.includes('viabackwards') || name.includes('viarewind')
-                );
-            } catch (e) {
-                console.warn("No se pudieron leer los mods.");
-            }
 
+            // Ya vienen del config_web, no los calcules
             const finalData = {
                 ...configData,
-                isBedrock,
-                isMultiVersion
+                isBedrock: configData.BedrockOn === true || configData.BedrockOn === 'SI',
+                isMultiVersion: configData.ViaverOn === true || configData.ViaverOn === 'SI'
             };
 
-            // Guardar en caché con marca de tiempo
             sessionStorage.setItem('btc_config', JSON.stringify(finalData));
             sessionStorage.setItem('btc_config_time', Date.now().toString());
-
             window.dispatchEvent(new CustomEvent('btc:config-loaded', { detail: finalData }));
 
         } catch (error) {

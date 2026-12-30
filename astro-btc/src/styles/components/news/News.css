@@ -267,3 +267,10 @@
     padding: 1.35rem 1.25rem;
   }
 }
+
+/* Ocultar sidebar de filtros en móvil */
+@media (max-width: 1023px) {
+  .news-sidebar {
+    display: none;
+  }
+}

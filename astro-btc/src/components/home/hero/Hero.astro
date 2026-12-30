@@ -10,7 +10,7 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const dict = getDictionary(locale);
 const h = dict.home.hero;
 const actions: HeroActionData[] = [
-    { label: h.buttons.discord, href: links.social.discord, variant: 'secondary', icon: 'discord', external: true },
+    //{ label: h.buttons.discord, href: links.social.discord, variant: 'secondary', icon: 'discord', external: true },
     { label: h.buttons.explore, href: localizePath(links.pages.about, locale), variant: 'secondary' },
     { label: h.buttons.play, href: localizePath(links.pages.ingreso, locale), variant: 'primary' },
 ];

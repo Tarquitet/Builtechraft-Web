@@ -85,7 +85,6 @@ const allLabel = locale === 'en' ? 'All' : 'Todas';
         sec.classList.toggle('hidden', !show);
       });
 
-      // Sube suavemente al inicio de la sección si el usuario estaba muy abajo
       const rect = root.getBoundingClientRect();
       if (rect.top < 80) {
         window.scrollTo({ top: window.scrollY + rect.top - 100, behavior: 'smooth' });

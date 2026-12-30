@@ -25,8 +25,8 @@
     }
   },
   "maps": {
-    "creative": "http://btccreativemap.tarquitet.com:25674",
-    "survival": "http://btcsmpmap.tarquitet.com:25625"
+    "creative": "#",
+    "survival": "#"
   },
   "modpack": {
     "apiProject": "https://api.modrinth.com/v2/project/",
@@ -45,14 +45,28 @@
     "ingreso": "/#ingreso",
     "rules": "/rules",
     "wiki": "/wiki",
-    "news": "/news"
+    "news": "/news",
+    "socials": "/socials"
   },
-  "social": {
-    "discord": "https://discord.gg/4KzRH5DPzx",
-    "donate": "https://ko-fi.com/tarquitet"
-  },
+  "social": [
+    {
+      "name": "Discord",
+      "href": "#",
+      "icon": "https://cdn.simpleicons.org/discord/5865F2"
+    },
+    {
+      "name": "Ko-fi",
+      "href": "#",
+      "icon": "https://cdn.simpleicons.org/kofi/FF5E5B"
+    },
+    {
+      "name": "Modrinth",
+      "href": "https://modrinth.com/server/builtechraft-smp",
+      "icon": "https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/modrinth/default.svg"
+    }
+  ],
   "wiki": {
-    "homeExternal": "https://builtechraftwiki.tarquitet.com/",
+    "homeExternal": "#",
     "homeInternal": "/wiki",
 
     "cuentaNoPremium": "/#ingreso",

@@ -1,7 +1,7 @@
 // src/utils/sheetsClient.js
 
-const GITHUB_BASE = 'https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@latest/builtechraft-web';
-const CACHE_DURATION = 15 * 60 * 1000; // 15 minutos de caché en el navegador
+const GITHUB_BASE = 'https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@main/builtechraft-web';
+const CACHE_DURATION =  5 * 60 * 1000; // 15 minutos de caché en el navegador
 
 function getValidLocale(locale) {
   return locale === 'en' ? 'en' : 'es';
@@ -80,18 +80,16 @@ export async function getModsAndDatapacks(locale = 'es') {
   };
 }
 
-const NEWS_CDN_BASE = 'https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@main/builtechraft-web';
-
 export async function getNewsIndex(locale = 'es') {
   const validLocale = getValidLocale(locale);
-  const url = `${NEWS_CDN_BASE}/${validLocale}/news/index.json`;
+  const url = `${GITHUB_BASE}/${validLocale}/news/index.json`;
   const data = await fetchWithCache('news_index', url, validLocale);
   return Array.isArray(data?.years) ? data : { updatedAt: null, years: [], counts: {} };
 }
 
 export async function getNewsByYear(locale = 'es', year) {
   const validLocale = getValidLocale(locale);
-  const url = `${NEWS_CDN_BASE}/${validLocale}/news/${year}.json`;
+  const url = `${GITHUB_BASE}/${validLocale}/news/${year}.json`;
   const data = await fetchWithCache(`news_${year}`, url, validLocale);
   return Array.isArray(data?.items) ? data.items : [];
 }

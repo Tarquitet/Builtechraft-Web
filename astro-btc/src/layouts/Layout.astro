@@ -201,11 +201,17 @@ const socialImageURL = new URL(image, Astro.url);
       if (!data) return;
 
       const setLinksByTarget = (targetName, url) => {
+        const links = document.querySelectorAll(`a[data-target="${targetName}"]`);
         if (isValidUrl(url)) {
-          document.querySelectorAll(`a[data-target="${targetName}"]`).forEach((link) => {
+          links.forEach((link) => {
             link.href = url.trim();
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
+            link.style.display = '';
+          });
+        } else {
+          links.forEach((link) => {
+            link.style.display = 'none';
           });
         }
       };

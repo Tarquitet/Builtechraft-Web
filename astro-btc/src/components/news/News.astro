@@ -211,7 +211,6 @@ const t = dict.common.news;
         .join('');
     };
 
-    // Cargar meses bajo demanda cuando el usuario abre un año en el sidebar
     archiveEl.addEventListener(
       'toggle',
       async (e) => {
@@ -273,7 +272,6 @@ const t = dict.common.news;
           return;
         }
 
-        // Carga inicial rápida: solo el año más reciente
         const latestYear = availableYears[0];
         activeFilter = latestYear;
         await ensureYearLoaded(latestYear);
@@ -292,4 +290,3 @@ const t = dict.common.news;
     })();
   }
 </script>
-

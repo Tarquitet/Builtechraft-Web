@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getDictionary, getLocaleFromPath } from '../../lib/i18n';
+import links from '../../data/links.json';
+
+export function getStaticPaths() {
+  return ['es', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as 'es' | 'en';
+const dict = getDictionary(locale);
+const socials = links.social;
+---
+
+<Layout title={`${dict.common.socials.title} | Builtechraft`} description={dict.common.socials.description} lang={locale}>
+  <main class="pt-24 min-h-screen bg-theme-panel">
+    <div class="container mx-auto px-6 max-w-4xl py-20">
+      <h1 class="text-4xl md:text-5xl font-display font-bold text-theme-main uppercase tracking-wider text-center mb-10">
+        {dict.common.socials.title}
+      </h1>
+      <p class="text-theme-muted text-lg text-center mb-12">
+        {dict.common.socials.description}
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        {socials.map((social) => (
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-4 p-4 bg-theme-card border border-theme-1 rounded-lg hover:border-btc-orange transition-colors"
+          >
+            <img src={social.icon} alt={social.name} class="w-8 h-8" loading="lazy" />
+            <span class="font-bold text-theme-main">{social.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>

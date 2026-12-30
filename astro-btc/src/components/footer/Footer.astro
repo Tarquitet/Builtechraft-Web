@@ -39,11 +39,8 @@ const currentYear = new Date().getFullYear();
                 <a href={localizePath(links.pages.wiki, locale)} class="text-theme-muted hover:text-btc-orange transition-colors">
                     Wiki
                 </a>
-                <a href={links.social.discord} target="_blank" rel="noopener noreferrer" class="text-theme-muted hover:text-btc-orange transition-colors">
-                    Discord
-                </a>
-                <a href={links.social.donate} target="_blank" rel="noopener noreferrer" class="text-theme-muted hover:text-btc-orange transition-colors">
-                    {dictionary.common.footer.donate}
+                <a href={localizePath(links.pages.socials, locale)} class="text-theme-muted hover:text-btc-orange transition-colors">
+                    {dictionary.common.footer.socials}
                 </a>
             </nav>
 

@@ -17,13 +17,19 @@
     "backToTop": "Back to top",
     "switchToEnglish": "Switch to English",
     "switchToSpanish": "Switch to Spanish",
-    "news": "News"
+    "news": "Announcements",
+    "socials": "Socials"
   },
   "footer": {
     "unrelatedToMojang": "Not affiliated with Mojang",
     "rules": "Rules",
     "donate": "Support",
-    "madeWithLove": "Made with ❤ by"
+    "madeWithLove": "Made with ❤ by",
+    "socials": "Socials"
+  },
+  "socials": {
+    "title": "Our Socials",
+    "description": "Follow us on social media to stay up to date with Builtechraft SMP."
   },
   "theme": {
     "group": "Change page theme",
