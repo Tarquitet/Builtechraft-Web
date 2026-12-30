@@ -8,13 +8,14 @@ const { to } = Astro.props as { to: string };
 const articleModules = import.meta.glob('../../data/wiki/*/*/articles/*.mdx');
 const articlePath = Object.keys(articleModules).find((path) => path.endsWith(`/${to}.mdx`));
 const pathParts = articlePath?.split('/') || [];
-const category = pathParts[pathParts.length - 3];
-const isDiscord = to === 'discord';
+const category = pathParts[pathParts.length - 3] || 'community';  // ← fallback
 const targetPath = to.startsWith('/') ? to : articlePath ? `/wiki/${category}/articles/${to}` : `/wiki/${to}`;
+const discordEntry = links.social.find((s: any) => s.name.toLowerCase() === 'discord');
+const isDiscord = to === 'discord';
 const url = isDiscord
-  ? links.social.discord
+  ? discordEntry?.href || '#'
   : localizePath(targetPath, getLocaleFromPath(Astro.url.pathname));
-const isExternal = url.startsWith('http');
+const isExternal = url?.startsWith('http') || false;  // ← safe navigation
 ---
 
 <a href={url} class="wiki-link" target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined}><slot /></a>
